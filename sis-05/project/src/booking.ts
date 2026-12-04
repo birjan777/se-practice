@@ -14,6 +14,9 @@ export type ReasonCode =
   | 'invalid_time' | 'past_time' | 'too_long' | 'room_blocked' | 'overlap' | 'available';
 
 export function availabilityReason({ start, end, now, blocked, bookings }: CanBookInput): ReasonCode {
+  if (![start, end, now].every(Number.isInteger) || now < 0 || now >= 1440) {
+    return 'invalid_time';
+  }
   if (!(0 <= start && start < end && end <= 1440)) return 'invalid_time';
   if (!(start > now)) return 'past_time';
   if (end - start > MAX_BOOKING_MINUTES) return 'too_long';

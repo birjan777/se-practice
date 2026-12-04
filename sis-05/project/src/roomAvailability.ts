@@ -1,3 +1,4 @@
+import { parseTime } from './time';
 import { availabilityReason, type ReasonCode } from './booking';
 
 export const ROOM = {
@@ -19,11 +20,6 @@ type AvailabilityResult =
   | { available: null; error: string }
   | { available: boolean; reasonCode: ReasonCode; error: '' };
 
-function toMinutes(value: string): number {
-  const [hours, minutes] = value.split(':').map(Number);
-  return hours * 60 + minutes;
-}
-
 export function checkRoomAvailability({
   start,
   end,
@@ -36,8 +32,12 @@ export function checkRoomAvailability({
     return { available: null, error: 'Fill in the current time, the start and the end.' };
   }
 
-  const startMinutes = toMinutes(start);
-  const endMinutes = endOfDay ? 1440 : toMinutes(end);
+  const startMinutes = parseTime(start);
+  const endMinutes = endOfDay || end === '24:00' ? 1440 : parseTime(end);
+  const current = parseTime(now);
+  if (![startMinutes, endMinutes, current].every(Number.isFinite)) {
+    return { available: null, error: 'Enter valid times in HH:MM format.' };
+  }
   if (!(startMinutes < endMinutes)) {
     return { available: null, error: 'The end time must be after the start time.' };
   }
@@ -45,7 +45,7 @@ export function checkRoomAvailability({
   const reasonCode = availabilityReason({
     start: startMinutes,
     end: endMinutes,
-    now: toMinutes(now),
+    now: current,
     blocked,
     bookings,
   });

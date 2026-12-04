@@ -1,3 +1,4 @@
+import { parseTime } from './time';
 import { availabilityReason, type ReasonCode } from './booking';
 
 export const bookings = [
@@ -7,11 +8,6 @@ export const bookings = [
 
 export function clock(minutes: number) {
   return [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
-}
-
-function parseTime(value: string) {
-  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return NaN;
-  return Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 }
 
 export function check(start: string, durationMinutes: string, roomBlocked: boolean, now: string) {
