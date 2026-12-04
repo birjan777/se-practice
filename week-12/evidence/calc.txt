@@ -1,0 +1,17 @@
+T1 690 60 available True Room A-101 is free for this interval.
+T2 630 60 overlap False Choose an interval outside the bookings below.
+T3 690 60 room_blocked False The room is blocked.
+T4 690 0 invalid_time False Use HH:MM, yes/no and positive whole minutes. Finish by midnight.
+T5 690 121 too_long False Use at most 120 minutes.
+T6 480 30 past_time False Start later than now.
+T7 780 60 available True Room A-101 is free for this interval.
+T8 unchanged [('B1', datetime.time(10, 0), datetime.time(11, 0)), ('B2', datetime.time(14, 0), datetime.time(15, 0))]
+Extra 690 -1 invalid_time False Use HH:MM, yes/no and positive whole minutes. Finish by midnight.
+Extra 690 1.5 invalid_time False Use HH:MM, yes/no and positive whole minutes. Finish by midnight.
+Extra 690 <b> invalid_time False Use HH:MM, yes/no and positive whole minutes. Finish by midnight.
+Extra 690 None invalid_time False Use HH:MM, yes/no and positive whole minutes. Finish by midnight.
+Extra 540 121 past_time False Start later than now.
+Extra 1380 60 available True Room A-101 is free for this interval.
+Extra 1380 61 invalid_time False Use HH:MM, yes/no and positive whole minutes. Finish by midnight.
+Extra 720 120 available True Room A-101 is free for this interval.
+Extra 870 15 overlap False Choose an interval outside the bookings below.
