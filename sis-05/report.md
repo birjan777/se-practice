@@ -214,7 +214,8 @@ How you made sure the assistant could not modify files, and what it was given:
 
 <!-- Write below this line -->
 
-Preliminary review at 6b17caa. A prompt prepared by the student is expected.
+I repeated the review in a separate chat. I shared only review-context.txt, a snapshot of selected files from commit 6b17caa. The assistant had no access to my local files or GitHub repository, so it could not modify the project.
+
 
 What you sent, exactly:
 
@@ -544,45 +545,43 @@ I found AGENTS.md most useful at the end because it listed the commands for runn
 
 ## 11. AI evidence appendix
 
-At least **three** complete exchanges.
-
-These entries describe three stages of one delegated request. They are not three independent student prompts.  
+Gemini used for tests. The three exchanges below were separate follow-up questions in the same chat after the fixes. They concerned how to explain the work. 
 
 ### 11.1 Exchange 1
 
-|                        |                                                              |
-|------------------------|--------------------------------------------------------------|
-| Tool and date          | Gemini, 2026-12-04                                           |
-| Exact model            | not displayed                                                |
-| Prompt (summary)       | Assignment tasks 1–3, baseline and agent instructions        |
-| Output I used          | Clean copy results and revised AGENTS.md                     |
-| Problems I found in it | Inherited instructions allowed packages without review       |
-| Changes I made         | Replaced broad permission with a review gate                 |
-| How I verified it      | Compared tree hashes and ran locked install, tests and build |
+| Field                  | Details                                                                                                                                                   |
+|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tool and date          | Gemini, 2026-12-04                                                                                                                                        |
+| Exact model            | not displayed                                                                                                                                             |
+| Prompt (summary)       | I asked for a first-person explanation of the R1 fix and the decision against another Adapter.                                                            |
+| Output I used          | Both interfaces share parseTime. They reject 10:75 and allow 24:00 only as an end time. Each interface already translates requests for the booking rules. |
+| Problems I found in it | The first-person example could imply that I wrote the patch. Codex said to distinguish its review from my approval.                                       |
+| Changes I made         | No code changed in this exchange. This entry credits Codex for the patch.                                                                                 |
+| How I verified it      | Personal verification is unconfirmed. Check both callers of parseTime and the R1 cases in evidence/red.txt and evidence/final.txt.                        |
 
 ### 11.2 Exchange 2
 
-|                        |                                                           |
-|------------------------|-----------------------------------------------------------|
-| Tool and date          | Gemini, 2026-12-04                                        |
-| Exact model            | not displayed                                             |
-| Prompt (summary)       | Read-only preliminary risk instruction reproduced in §5.1 |
-| Output I used          | Six candidates including possible live exposure           |
-| Problems I found in it | R6 confused two separate input paths                      |
-| Changes I made         | Excluded R6 from the scored register                      |
-| How I verified it      | Traced App imports and inspected red.txt                  |
+| Field                  | Details                                                                                                                                                |
+|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tool and date          | Gemini, 2026-12-04                                                                                                                                     |
+| Exact model            | not displayed                                                                                                                                          |
+| Prompt (summary)       | I asked for the same kind of explanation for R2, including why the function rejects fractional minutes.                                                |
+| Output I used          | The booking rules check for whole minutes and a current time from 00:00 to 23:59 before comparing times. Rounding could change the requested interval. |
+| Problems I found in it | The explanation alone did not show whether the upper bound on the current time also applied to the end time.                                           |
+| Changes I made         | No code changed in this exchange. This summary distinguishes the current clock from the end time, which can be 24:00.                                  |
+| How I verified it      | Personal verification is unconfirmed. Check booking.ts and the R2 tests for a negative clock and a valid midnight end.                                 |
 
 ### 11.3 Exchange 3
 
-|                        |                                                             |
-|------------------------|-------------------------------------------------------------|
-| Tool and date          | Gemini, 2026-12-04                                          |
-| Exact model            | not displayed                                               |
-| Prompt (summary)       | Assignment task 7, reproduce and repair two confirmed risks |
-| Output I used          | Shared clock parser, integer guard and regression tests     |
-| Problems I found in it | Initial failures alone did not cover valid midnight         |
-| Changes I made         | Included midnight controls in both regression tests         |
-| How I verified it      | Compared red and final logs and inspected both diffs        |
+| Field                  | Details                                                                                                                                                                                 |
+|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tool and date          | Gemini, 2026-12-04                                                                                                                                                                      |
+| Exact model            | not displayed                                                                                                                                                                           |
+| Prompt (summary)       | I asked what to write in the release decision, the reflection and the list of failed checks.                                                                                            |
+| Output I used          | Codex suggested CONDITIONAL for a local demo after review and testing. It cited 46 passing tests, lower scores for R1 and R2, readiness level 2 and the missing automated checks in R4. |
+| Problems I found in it | The suggested decision depended on a browser check and personal review. The assignment checker cannot confirm either.                                                                   |
+| Changes I made         | The report keeps CONDITIONAL. The submission records no remaining checker failures.                                                                                                     |
+| How I verified it      | I ran the submission validator. D9 showed 23 passing assignment checks and D11 showed no failed IDs. That run did not test the app or verify the risk scores.                           |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
