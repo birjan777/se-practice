@@ -1,8 +1,8 @@
 # Week 12 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Khalenov Birzhan
+**Group:** Monday 16:00-19:00
+**Date:** 2026-12-04
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Code-based stack (language, framework, test runner) | |
-| Low-code builder | |
-| Assistant (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Where the code build ran (Bolt.new / my computer / Codespace) | |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
+| Baseline commit — Part 1, step 5 | 4461985 |
+| Code-based stack (language, framework, test runner) | TypeScript, React, Vite, Vitest |
+| Low-code builder | LibreOffice Calc |
+| Assistant (tool) | OpenAI Codex |
+| Its exact model (with its version, or `not displayed`) | not displayed |
+| Where the code build ran (Bolt.new / my computer / Codespace) | Local Mac, restricted environment |
 
 ---
 
@@ -29,10 +29,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Current version (commit hash) | |
-| The availability function (file and name) | |
-| The booking data the page holds now | |
-| The behaviour I expect, in one sentence | |
+| Current version (commit hash) | d683ec7 (source), 4cb692d (main) |
+| The availability function (file and name) | src/booking.ts availabilityReason and canBook |
+| The booking data the page holds now | Room A-101, B1 10:00-11:00 only |
+| The behaviour I expect, in one sentence | At 09:00 a request from 11:00 to 12:00 touches B1 and should be available. |
 
 ### 2.2 The existing checks
 
@@ -40,12 +40,23 @@ The command you ran and its **real** output, before any change. A project with n
 `none:` and why, in the block.
 
 ```text
-(paste here)
+$ npx --no-install vitest run
+RUN  v3.2.7 /Users/khalenovbirzhan/.codex/.chatgpt-projects/g-p-6aa247b055308191b583bbd68b42f9fe/w12/week-12/app
+
+ ✓ src/explain.test.ts (12 tests) 6ms
+ ✓ src/booking.test.ts (21 tests) 5ms
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  16:56:33
+   Duration  259ms (transform 74ms, setup 0ms, collect 99ms, tests 11ms, environment 0ms, prepare 105ms)
 ```
 
 ### 2.3 The baseline screenshot
 
 <!-- What evidence/baseline.png shows. Write below this line -->
+
+Reused the original Week 11 live capture explain-available.png from the same project. It shows the decision and mock explanation. The suite and production build were rerun here.
 
 ---
 
@@ -55,31 +66,35 @@ The command you ran and its **real** output, before any change. A project with n
 
 <!-- One story both builds share: As a ..., I want ..., so that ... -->
 
+As a student, I want to check a proposed start and duration for Room A-101 so that I can choose a free interval without making a reservation.
+
 ### 3.2 SC1–SC6, for both builds
 
 How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | Form and rule module — start <= now gives past_time | Input cells and formulas — start <= now gives past_time |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Form and rule module — invalid_time for nonpositive, fractional or overnight requests, too_long above 120 | Input cells and formulas — invalid_time for nonpositive, fractional or overnight requests, too_long above 120 |
+| SC3 | Overlapping bookings are unavailable. | Form and rule module — Strict interval intersection gives overlap | Input cells and formulas — Strict interval intersection gives overlap |
+| SC4 | Blocked room is unavailable. | Form and rule module — Blocked status gives room_blocked | Input cells and formulas — Blocked status gives room_blocked |
+| SC5 | Display a clear decision without changing existing bookings. | Form and rule module — Show decision and leave B1 and B2 unchanged | Input cells and formulas — Show decision and leave B1 and B2 unchanged |
+| SC6 | Invalid input receives understandable feedback. | Form and rule module — Show a correction alongside the reason code | Input cells and formulas — Show a correction alongside the reason code |
+
+Both builds use README §3.3 in order: invalid_time, past_time, too_long, room_blocked, overlap, available. For T1–T8 now is 09:00 and the room is unblocked except T3.
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | HH:MM | time input | time cell |
+| `durationMinutes` | positive integer up to 120 | minutes input | number cell |
+| `roomBlocked` | yes/no | checkbox | yes/no list |
+| `now` | HH:MM | time input | time cell |
+| `bookings` | B1 10:00–11:00, B2 14:00–15:00 | constant array | fixed range |
+| `isAvailable` | boolean | result flag | formula flag |
+| `reasonCode` | six codes in README §3.3 | result label | formula label |
+| `message` | plain text | status text | formula text |
 
 ---
 
@@ -176,14 +191,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 min | Available · `available` | | | | |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | |
+| T5 | 11:30, 121 min | validation error · `too_long` | | | | |
+| T6 | 08:00, 30 min | validation error · `past_time` | | | | |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | | | | |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | | | | |
 
 ---
 
