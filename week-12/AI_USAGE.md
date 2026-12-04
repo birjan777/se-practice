@@ -1,35 +1,30 @@
 # AI Usage Disclosure — Week 12
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
-
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | the code-based build, with the deck's implementation prompt (Task 3) | |
-| | | the low-code build: the builder's own AI, if you used it (Task 4) | |
-| | | the comparison, with the deck's comparison prompt (Part 8) | none — a chat |
+| OpenAI Codex | not displayed | Interpreted README, froze baseline and contract, implemented React form, ran checks and repaired R2 | app/src/App.tsx, campus.css, contract.ts, contract.test.ts |
+| OpenAI Codex | not displayed | Configured spreadsheet form and formulas via openpyxl and ran LibreOffice Calc. No built-in builder AI. | lowcode/Campus.xlsx, formulas.txt, verify.py |
+| OpenAI Codex | not displayed | Applied both deck prompts in the same session, compared results, checked claims and drafted the recommendation, report, disclosure, PR text, local capture and submission helpers | evidence/, lab-report.md §§1–9, AI_USAGE.md, submission.yml, PR-description.md and local helper scripts |
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** yes / no
-<!-- Name anything you accepted without reading. -->
+The baseline files and earlier screenshot came from Week 11. The responses in §§4.3 and 9.2 were written directly into the report by the same assistant. There was no independent AI reviewer. The proposed file decisions, claim labels and security findings need the student's own review.
 
-**The contract and T1–T8's expected results were committed before either build:** yes / no
+**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** no, pending personal review.
 
-**No booking rule was changed to make one build pass:** yes / no
+**The contract and T1–T8's expected results were committed before either build:** yes.
 
-**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes / no
+**No booking rule was changed to make one build pass:** yes.
 
-**I tested only my own builds and my own account in §8:** yes / no
+**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes.
 
-**I labelled every claim in §9.3 after checking it myself:** yes / no
+**I tested only my own builds and my own account in §8:** Automated checks were limited to the student's local builds. Personal testing pending.
 
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** yes / no
-<!-- If "yes": which one, the exact model, and for which section. -->
+**I labelled every claim in §9.3 after checking it myself:** no, pending personal review.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
+**I used another assistant as well:** no other assistant was used in this session.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes.
 
-Signed: <your name>
-Date:
+**Anything I accepted from the AI without fully understanding it:** Student to complete after review.
+
+Signed: pending
+Date: pending
