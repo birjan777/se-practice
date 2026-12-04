@@ -1,0 +1,65 @@
+
+ RUN  v3.2.7 /private/tmp/sis05-check
+
+stdout | src/contract.test.ts > T1–T8 in order
+T1 available true Room A-101 is free from 11:30 to 12:30.
+T2 overlap false Your request overlaps a listed booking. Try a different interval.
+T3 room_blocked false Room A-101 is blocked. Choose another room.
+T4 invalid_time false Enter both times and a positive whole number of minutes. Finish by midnight.
+T5 too_long false Shorten the request to 120 minutes or less.
+T6 past_time false Choose a start later than the current time.
+T7 available true Room A-101 is free from 13:00 to 14:00.
+T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900}]
+
+ ✓ src/contract.test.ts (11 tests) 4ms
+ ❯ src/risk.test.ts (2 tests | 2 failed) 7ms
+   × R1 reject a minute field that would roll into another hour 4ms
+     → expected true to be null
+   × R2 reject impossible clocks and fractional numeric endpoints 2ms
+     → expected 'available' to be 'invalid_time' // Object.is equality
+ ✓ src/explain.test.ts (12 tests) 6ms
+ ✓ src/booking.test.ts (21 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/risk.test.ts > R1 reject a minute field that would roll into another hour
+AssertionError: expected true to be null
+
+- Expected: 
+null
+
++ Received: 
+true
+
+ ❯ src/risk.test.ts:12:70
+     10| test('R1 reject a minute field that would roll into another hour', () …
+     11|   for (const change of [{start:'10:75'}, {end:'11:60'}, {now:'08:60'}]…
+     12|     expect(checkRoomAvailability({...request, ...change}).available).t…
+       |                                                                      ^
+     13|   }
+     14|   expect(checkRoomAvailability({...request,start:'23:30',endOfDay:true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/risk.test.ts > R2 reject impossible clocks and fractional numeric endpoints
+AssertionError: expected 'available' to be 'invalid_time' // Object.is equality
+
+Expected: "invalid_time"
+Received: "available"
+
+ ❯ src/risk.test.ts:20:54
+     18|   const valid = {start:675,end:720,now:540,blocked:false,bookings:[]};
+     19|   for (const change of [{now:-1},{now:1440},{now:NaN},{now:540.5},{sta…
+     20|     expect(availabilityReason({...valid,...change})).toBe('invalid_tim…
+       |                                                      ^
+     21|   }
+     22|   expect(availabilityReason({...valid,start:1380,end:1440})).toBe('ava…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 44 passed (46)
+   Start at  19:24:22
+   Duration  229ms (transform 128ms, setup 0ms, collect 188ms, tests 23ms, environment 0ms, prepare 179ms)
+

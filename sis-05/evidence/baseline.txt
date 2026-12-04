@@ -1,0 +1,36 @@
+
+ RUN  v3.2.7 /private/tmp/sis05-check
+
+stdout | src/contract.test.ts > T1–T8 in order
+T1 available true Room A-101 is free from 11:30 to 12:30.
+T2 overlap false Your request overlaps a listed booking. Try a different interval.
+T3 room_blocked false Room A-101 is blocked. Choose another room.
+T4 invalid_time false Enter both times and a positive whole number of minutes. Finish by midnight.
+T5 too_long false Shorten the request to 120 minutes or less.
+T6 past_time false Choose a start later than the current time.
+T7 available true Room A-101 is free from 13:00 to 14:00.
+T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900}]
+
+ ✓ src/contract.test.ts (11 tests) 3ms
+ ✓ src/explain.test.ts (12 tests) 6ms
+ ✓ src/booking.test.ts (21 tests) 5ms
+
+ Test Files  3 passed (3)
+      Tests  44 passed (44)
+   Start at  19:23:36
+   Duration  300ms (transform 74ms, setup 0ms, collect 132ms, tests 14ms, environment 0ms, prepare 148ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> smart-campus-availability@0.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.28 kB
+dist/assets/index-BXRn6cDC.css    2.28 kB │ gzip:  0.95 kB
+dist/assets/index-B4StOpzf.js   145.29 kB │ gzip: 46.95 kB
+✓ built in 305ms

@@ -1,0 +1,42 @@
+schema: 1
+assignment: sis-05
+student:
+  name: Khalenov Birzhan
+  student_id: 25B030042
+  group: Monday 16:00-19:00
+  github: birjan777
+assistant:
+  tool: Gemini
+  model: not displayed
+project:
+  name: Smart Campus
+  language: typescript
+  origin: smart-campus
+  baseline_commit: d2d5e20
+counts:
+  findings: 6
+  risks: 5
+  risks_confirmed: 5
+  exchanges: 3
+decision:
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: 595a877
+  known_fails: []
+review_findings:
+  - "R1 accepted 10:75 in the legacy end-time interface until both adapters shared parseTime."
+  - "R2 accepted a negative current clock until booking.ts validated numeric inputs."
+  - "R4 remains open because no push workflow runs the checks automatically."
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
