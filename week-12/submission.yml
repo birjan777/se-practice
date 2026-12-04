@@ -5,7 +5,7 @@ student:
   student_id: 25B030042
   github: birjan777
 assistant:
-  tool: OpenAI Codex
+  tool: Gemini
   model: not displayed
 project:
   starting_point: week-11
@@ -21,11 +21,11 @@ counts:
 decision:
   recommended: code-based
 checker:
-  pass: 15
-  fail: 3
+  pass: 18
+  fail: 0
   error: 0
-  commit: 012a842
-  known_fails: [E2, E3, L12]
+  commit: 4ed870b
+  known_fails: []
 review_findings:
   - "T7 passed in both engines because the request ends exactly at the start of B2."
   - "T8 preserved the two full booking intervals in both execution logs."
