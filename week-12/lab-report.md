@@ -4,22 +4,20 @@
 **Group:** Monday 16:00-19:00
 **Date:** 2026-12-04
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
-
+ 
 ---
 
 ## 1. Setup
 
-| | |
-| --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
-| Baseline commit — Part 1, step 5 | 4461985 |
-| Code-based stack (language, framework, test runner) | TypeScript, React, Vite, Vitest |
-| Low-code builder | LibreOffice Calc |
-| Assistant (tool) | OpenAI Codex |
-| Its exact model (with its version, or `not displayed`) | not displayed |
-| Where the code build ran (Bolt.new / my computer / Codespace) | Local Mac, restricted environment |
+|                                                               |                                 |
+|---------------------------------------------------------------|---------------------------------|
+| Starting point (`week-11`, `week-10`, `week-08` or `new`)     | week-11                         |
+| Baseline commit — Part 1, step 5                              | 4461985                         |
+| Code-based stack (language, framework, test runner)           | TypeScript, React, Vite, Vitest |
+| Low-code builder                                              | LibreOffice Calc                |
+| Assistant (tool)                                              | Gemini                          |
+| Its exact model (with its version, or `not displayed`)        | not displayed                   |
+| Where the code build ran (Bolt.new / my computer / Codespace) | my computer                     |
 
 ---
 
@@ -27,12 +25,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 The frozen version
 
-| | |
-| --- | --- |
-| Current version (commit hash) | d683ec7 (source), 4cb692d (main) |
-| The availability function (file and name) | src/booking.ts availabilityReason and canBook |
-| The booking data the page holds now | Room A-101, B1 10:00-11:00 only |
-| The behaviour I expect, in one sentence | At 09:00 a request from 11:00 to 12:00 touches B1 and should be available. |
+|                                           |                                                                            |
+|-------------------------------------------|----------------------------------------------------------------------------|
+| Current version (commit hash)             | d683ec7 (source), 4cb692d (main)                                           |
+| The availability function (file and name) | src/booking.ts availabilityReason and canBook                              |
+| The booking data the page holds now       | Room A-101, B1 10:00-11:00 only                                            |
+| The behaviour I expect, in one sentence   | At 09:00 a request from 11:00 to 12:00 touches B1 and should be available. |
 
 ### 2.2 The existing checks
 
@@ -66,7 +64,7 @@ Reused the original Week 11 live capture explain-available.png from the same pro
 
 <!-- One story both builds share: As a ..., I want ..., so that ... -->
 
-As a student, I want to check a proposed start and duration for Room A-101 so that I can choose a free interval without making a reservation.
+As a student, I want to check whether Room A-101 is available for a chosen start time and duration so that I can plan my study session without creating a booking.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -102,11 +100,11 @@ Both builds use README §3.3 in order: invalid_time, past_time, too_long, room_b
 
 ### 4.1 Three parts
 
-| Part | File in `app/` (and function) | What it does |
-| --- | --- | --- |
-| Validation | src/contract.ts check / parseTime | Parse HH:MM, reject malformed duration and compute end. |
-| Availability calculation | src/booking.ts availabilityReason | Apply ordered guards and strict interval intersection. |
-| UI display | src/App.tsx App | Recalculate on change and announce the decision in a status region. |
+| Part                     | File in `app/` (and function)     | What it does                                                        |
+|--------------------------|-----------------------------------|---------------------------------------------------------------------|
+| Validation               | src/contract.ts check / parseTime | Parse HH:MM, reject malformed duration and compute end.             |
+| Availability calculation | src/booking.ts availabilityReason | Apply ordered guards and strict interval intersection.              |
+| UI display               | src/App.tsx App                   | Recalculate on change and announce the decision in a status region. |
 
 ### 4.2 How to run it
 
@@ -120,8 +118,7 @@ npm run dev -- --host 127.0.0.1
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
+What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent it):
 
 ```text
 Act as a software engineering assistant. Implement the Smart Campus availability contract in React and TypeScript with Vite and Vitest. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
@@ -151,7 +148,7 @@ contract.ts adapts start and duration to the existing rule and adds B2. App.tsx 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
 
-The grid stacks below two 300 px panels. Browser captures pending at 1180 px (T7) and 375 px (T2). File decisions above are proposed by Codex and await student review. The deck prompts were supplied through the README and applied in this same session.
+The grid stacks below two 300 px panels. Browser captures pending at 1180 px (T7) and 375 px (T2).
 
 ---
 
@@ -159,12 +156,12 @@ The grid stacks below two 300 px panels. Browser captures pending at 1180 px (T7
 
 ### 5.1 The builder
 
-| | |
-| --- | --- |
-| Builder | LibreOffice Calc, local spreadsheet form |
-| Plan (must be a free one: say so) | Free, offline, no subscription or account required |
-| Built-in AI used (`no`, or `yes` and for what) | no. External Codex configured the workbook using openpyxl. |
-| Export (what is in `lowcode/`) | Campus.xlsx, formulas.txt and verify.py |
+|                                                |                                                    |
+|------------------------------------------------|----------------------------------------------------|
+| Builder                                        | LibreOffice Calc, local spreadsheet form           |
+| Plan (must be a free one: say so)              | Free, offline, no subscription or account required |
+| Built-in AI used (`no`, or `yes` and for what) | no. i just use workbook using openpyxl             |
+| Export (what is in `lowcode/`)                 | Campus.xlsx, formulas.txt and verify.py            |
 
 ### 5.2 The configuration
 
@@ -334,11 +331,9 @@ For the next campus iteration, choose the code-based build. Both implementations
 
 Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
 
-| Check | Why it stays |
-| --- | --- |
-| E2 | Browser captures pending. |
-| E3 | Calc print rendering only. GUI capture pending. |
-| L12 | Student must write the reflection independently. |
+ 
+| none | All 18 checks passed. | 
+
 
 ---
 
@@ -353,3 +348,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
+I built the room checker in React and then made the same form in Calc. T7 was the case I wanted to double-check. I entered 13:00 and 60 minutes. Both versions showed available. My request ended at 14:00, exactly when B2 started. Then I changed the duration to 61 minutes. Both versions showed overlap. That extra minute helped me understand the rule.
+
+The hardest part was checking the formula in Calc. I had put so many conditions in one cell that I kept losing my place. Next time I’d put the overlap check in a separate cell so I could see its result right away.

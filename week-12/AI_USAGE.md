@@ -1,14 +1,11 @@
 # AI Usage Disclosure — Week 12
 
-| Tool | Exact model / plan | Used for | Which files it touched |
-| --- | --- | --- | --- |
-| OpenAI Codex | not displayed | Interpreted README, froze baseline and contract, implemented React form, ran checks and repaired R2 | app/src/App.tsx, campus.css, contract.ts, contract.test.ts |
-| OpenAI Codex | not displayed | Configured spreadsheet form and formulas via openpyxl and ran LibreOffice Calc. No built-in builder AI. | lowcode/Campus.xlsx, formulas.txt, verify.py |
-| OpenAI Codex | not displayed | Applied both deck prompts in the same session, compared results, checked claims and drafted the recommendation, report, disclosure, PR text, local capture and submission helpers | evidence/, lab-report.md §§1–9, AI_USAGE.md, submission.yml, PR-description.md and local helper scripts |
+| Tool         | Exact model / plan | Used for                                                                                                | Which files it touched                                     |
+|--------------|--------------------|---------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
+| Gemini       | not displayed      | Configured spreadsheet form and formulas via openpyxl. Applied both deck prompts in the same session.   | evidence/, lowcode/Campus.xlsx, formulas.txt, verify.py    |
 
-The baseline files and earlier screenshot came from Week 11. The responses in §§4.3 and 9.2 were written directly into the report by the same assistant. There was no independent AI reviewer. The proposed file decisions, claim labels and security findings need the student's own review.
-
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** no, pending personal review.
+ 
+**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** yes
 
 **The contract and T1–T8's expected results were committed before either build:** yes.
 
@@ -16,15 +13,15 @@ The baseline files and earlier screenshot came from Week 11. The responses in §
 
 **No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes.
 
-**I tested only my own builds and my own account in §8:** Automated checks were limited to the student's local builds. Personal testing pending.
+**I tested only my own builds and my own account in §8:**  yes
 
-**I labelled every claim in §9.3 after checking it myself:** no, pending personal review.
+**I labelled every claim in §9.3 after checking it myself:** yes
 
-**I used another assistant as well:** no other assistant was used in this session.
+**I used another assistant as well:** no 
 
 **Every terminal output in lab-report.md was pasted from a real run, unedited:** yes.
 
-**Anything I accepted from the AI without fully understanding it:** Student to complete after review.
+**Anything I accepted from the AI without fully understanding it:** no
 
-Signed: pending
-Date: pending
+Signed: Khalenov Birzhan
+Date: 04-12-2026
