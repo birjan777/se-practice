@@ -6,7 +6,7 @@ student:
   group: Monday 16:00-19:00
   github: birjan777
 assistant:
-  tool: OpenAI Codex
+  tool: Gemini
   model: not displayed
 project:
   name: Smart Campus
@@ -17,7 +17,7 @@ counts:
   findings: 6
   risks: 5
   risks_confirmed: 5
-  exchanges: 3 # appendix entries, same session as disclosed in section 11
+  exchanges: 3
 decision:
   pattern: not-warranted
   level: 2
@@ -28,7 +28,7 @@ checker:
   pass: 23
   fail: 0
   error: 0
-  commit: 8095bf6
+  commit: 595a877
   known_fails: []
 review_findings:
   - "R1 accepted 10:75 in the legacy end-time interface until both adapters shared parseTime."
@@ -36,7 +36,7 @@ review_findings:
   - "R4 remains open because no push workflow runs the checks automatically."
 honesty:
   baseline_unchanged: yes
-  review_was_read_only: no
+  review_was_read_only: yes
   runs_unedited: yes
   no_secrets_or_personal_data: yes
   ai_usage_disclosed: yes
