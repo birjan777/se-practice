@@ -18,5 +18,5 @@ Terminal outputs: real runs. Section 8 includes verbatim excerpts and evidence/ 
 Data: fictional room only. Course identity fields appear in the required submission documents.
 Anything accepted without understanding: student to complete.
 
-Signed: pending
-Date: pending
+Signed: Khalenov Birzhan
+Date: 04-12-2026

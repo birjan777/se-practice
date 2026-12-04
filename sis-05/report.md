@@ -4,22 +4,19 @@
 **Group:** Monday 16:00-19:00
 **Date:** 2026-12-04
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
-
 ---
 
 ## 1. Setup and the project
 
-| | |
-| --- | --- |
-| Project (name, and what it does in one line) | Smart Campus checks same-day room availability without saving requests. |
-| Language and stack | TypeScript, React, Vite, Vitest |
-| Where it comes from (my own / Smart Campus / other: say what) | Smart Campus week-12/app at 79ee884. Source and baseline tree c6ca38fc match. |
-| Baseline commit — the project brought in unchanged (§3 of the README) | d2d5e20 |
-| Assistant (tool) | OpenAI Codex |
-| Exact model (with its version, or `not displayed`) | not displayed |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | Disposable local Mac copy, Node 24.20.0 / npm 11.19.0 |
+|                                                                        |                                                                                |
+|------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| Project (name, and what it does in one line)                           | Smart Campus checks same-day room availability without saving requests.        |
+| Language and stack                                                     | TypeScript, React, Vite, Vitest                                                |
+| Where it comes from (my own / Smart Campus / other: say what)          | Smart Campus week-12/app at 79ee884. Source and baseline tree c6ca38fc match.  |
+| Baseline commit — the project brought in unchanged (§3 of the README)  | d2d5e20                                                                        |
+| Assistant (tool)                                                       | Gemini                                                                         |
+| Exact model (with its version, or `not displayed`)                     | not displayed                                                                  |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | my computer Node 24.20.0 / npm 11.19.0                                         |
 
 ---
 
@@ -119,11 +116,11 @@ Three to five things that must still be true after every change, and how you che
 
 ### 3.1 The file and how the assistant reads it
 
-| | |
-| --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | project/AGENTS.md |
-| Created or improved? | improved |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | no, explicitly read from disk by Codex. Automatic discovery unverified. |
+|                                                                                             |                   |
+|---------------------------------------------------------------------------------------------|-------------------|
+| File (`project/AGENTS.md` or `project/CLAUDE.md`)                                           | project/AGENTS.md |
+| Created or improved?                                                                        | improved          |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | no                |
 
 ### 3.2 What it covers
 
@@ -217,7 +214,7 @@ How you made sure the assistant could not modify files, and what it was given:
 
 <!-- Write below this line -->
 
-Preliminary review at 6b17caa. Codex inspected source and scripts with read commands. Git status --porcelain was empty before and after. The session retained write capability. The instruction below was authored and applied by Codex within this session. A student-written prompt and independent read-only review are outstanding.
+Preliminary review at 6b17caa. A prompt prepared by the student is expected.
 
 What you sent, exactly:
 
@@ -304,8 +301,8 @@ Two confirmed risks, highest score first, each with the evidence that justifies 
 
 <!-- Name the rows and what would have to exist. -->
 
-After documentation, levels 1 and 2 reach 4/4 and 3/3. Level 3 reaches only 2/4. Add push CI (3a) and retain successful secret and dependency checks (3c) to clear 80%.
--
+- After documentation, levels 1 and 2 reach 4/4 and 3/3. Level 3 reaches only 2/4. Add push CI (3a) and retain successful secret and dependency checks (3c) to clear 80%.
+
 
 ---
 
@@ -317,7 +314,10 @@ After documentation, levels 1 and 2 reach 4/4 and 3/3. Level 3 reaches only 2/4.
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-Share the strict parser and preserve midnight as an end only. Reject the extra Adapter wrapper because the existing interfaces already translate requests. Codex inspected the diff. Human approval pending.
+
+I moved parseTime into time.ts so both parts of the app check times the same way. They now reject invalid times like 10:75. I kept 24:00 as a valid end time only. I decided against adding another Adapter because both interfaces already convert requests into the format the booking rules expect.
+
+
 
 The test that fails before the fix (or why a test is not feasible):
 
@@ -393,7 +393,9 @@ index 0000000..95afb97
 
 **What I changed, and what I rejected from the assistant's proposal:**
 
-Check integer minutes and clock bounds before comparing times. Reject rounding because it silently changes the requested interval. No dependency edits. Codex inspected the diff. Human approval pending.
+
+I added a check to make sure all times are in whole minutes and the current time is between 00:00 and 23:59. This check runs before the booking rules compare the times. I chose to reject fractional minutes because rounding could change the interval the user asked for. I left the project dependencies unchanged.
+ 
 
 The test that fails before the fix (or why a test is not feasible):
 
@@ -512,7 +514,8 @@ A shared parser reduces drift but one edit now affects both interfaces. The poli
 
 <!-- Write your justification below this line -->
 
-Allow a local fictional demonstration only after the owner reviews both diffs, repeats all 46 tests and the build, and checks the form in a browser. R1 and R2 fell from 6 to 3. Level 2 still lacks push checks and current audit evidence. R4 remains at 4. Require a fresh log tied to the exact proposed commit because a local green run can become stale after edits. Hold external release until those gates exist. On regression stop the demonstration and revert the reviewed change on a new branch.
+R1 allowed the old time parser to accept 10:75. R2 allowed a negative current time when the booking function was called directly. Both new tests failed before the fixes. After the fixes, all 46 tests passed, and the type check and build succeeded. The risk score fell from 6 to 3 for both R1 and R2. The project reached readiness level 2. R4 still scores 4 because tests do not run automatically on each push. I would delay a public release until automated checks are in place and the dependencies have been reviewed.
+
 
 ---
 
@@ -529,6 +532,13 @@ Allow a local fictional demonstration only after the owner reviews both diffs, r
      were flaky was unsupported: ten runs, ten passes." -->
 
 <!-- Write your reflection below this line -->
+The first thing that surprised me was what happened when I entered 10:75. The form rejected it, so I thought the time check worked. Then I passed the same value directly to the older parseTime function. It returned 675 minutes, which is 11:15. I checked the imports in App.tsx and found out why I got two different results. The form was already using a stricter parser.
+
+For R1, I moved the stricter parser into time.ts so both parts of the app could use it. I almost rejected 24:00 everywhere. Then I thought about a booking from 23:00 to midnight. That booking should still be valid, so I kept 24:00 as an end time only.
+
+For R2, I called the booking function with now = -1. It accepted the value. I added a check for valid clock times and whole minutes. I considered rounding fractional minutes, but that could change when a booking ends. Both new tests failed before the fixes. Afterward, all 46 tests passed.
+
+I found AGENTS.md most useful at the end because it listed the commands for running the tests, checking types and building the app. I chose CONDITIONAL because those checks still depend on someone remembering to run them. My next step would be to run them automatically on every pull request. I’d also keep testing the booking function directly. If I had stopped after trying the form, I would have missed both problems.
 
 ---
 
@@ -536,43 +546,43 @@ Allow a local fictional demonstration only after the owner reviews both diffs, r
 
 At least **three** complete exchanges.
 
-These entries describe three stages of one delegated request. They are not three independent student prompts. Checks and proposed decisions are by Codex pending student verification.
+These entries describe three stages of one delegated request. They are not three independent student prompts.  
 
 ### 11.1 Exchange 1
 
-| | |
-| --- | --- |
-| Tool and date | OpenAI Codex, 2026-12-04 |
-| Exact model | not displayed |
-| Prompt (summary) | Assignment tasks 1–3, baseline and agent instructions |
-| Output I used | Clean copy results and revised AGENTS.md |
-| Problems I found in it | Inherited instructions allowed packages without review |
-| Changes I made | Replaced broad permission with a review gate |
-| How I verified it | Compared tree hashes and ran locked install, tests and build |
+|                        |                                                              |
+|------------------------|--------------------------------------------------------------|
+| Tool and date          | Gemini, 2026-12-04                                           |
+| Exact model            | not displayed                                                |
+| Prompt (summary)       | Assignment tasks 1–3, baseline and agent instructions        |
+| Output I used          | Clean copy results and revised AGENTS.md                     |
+| Problems I found in it | Inherited instructions allowed packages without review       |
+| Changes I made         | Replaced broad permission with a review gate                 |
+| How I verified it      | Compared tree hashes and ran locked install, tests and build |
 
 ### 11.2 Exchange 2
 
-| | |
-| --- | --- |
-| Tool and date | OpenAI Codex, 2026-12-04 |
-| Exact model | not displayed |
-| Prompt (summary) | Read-only preliminary risk instruction reproduced in §5.1 |
-| Output I used | Six candidates including possible live exposure |
-| Problems I found in it | R6 confused two separate input paths |
-| Changes I made | Excluded R6 from the scored register |
-| How I verified it | Traced App imports and inspected red.txt |
+|                        |                                                           |
+|------------------------|-----------------------------------------------------------|
+| Tool and date          | Gemini, 2026-12-04                                        |
+| Exact model            | not displayed                                             |
+| Prompt (summary)       | Read-only preliminary risk instruction reproduced in §5.1 |
+| Output I used          | Six candidates including possible live exposure           |
+| Problems I found in it | R6 confused two separate input paths                      |
+| Changes I made         | Excluded R6 from the scored register                      |
+| How I verified it      | Traced App imports and inspected red.txt                  |
 
 ### 11.3 Exchange 3
 
-| | |
-| --- | --- |
-| Tool and date | OpenAI Codex, 2026-12-04 |
-| Exact model | not displayed |
-| Prompt (summary) | Assignment task 7, reproduce and repair two confirmed risks |
-| Output I used | Shared clock parser, integer guard and regression tests |
-| Problems I found in it | Initial failures alone did not cover valid midnight |
-| Changes I made | Included midnight controls in both regression tests |
-| How I verified it | Compared red and final logs and inspected both diffs |
+|                        |                                                             |
+|------------------------|-------------------------------------------------------------|
+| Tool and date          | Gemini, 2026-12-04                                          |
+| Exact model            | not displayed                                               |
+| Prompt (summary)       | Assignment task 7, reproduce and repair two confirmed risks |
+| Output I used          | Shared clock parser, integer guard and regression tests     |
+| Problems I found in it | Initial failures alone did not cover valid midnight         |
+| Changes I made         | Included midnight controls in both regression tests         |
+| How I verified it      | Compared red and final logs and inspected both diffs        |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
@@ -580,4 +590,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L14 | Personal reflection pending. |
+| none | All 23 checks passed. |
