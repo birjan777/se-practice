@@ -1,35 +1,22 @@
 # AI Usage Disclosure — SIS #05
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
-
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | read-only risk review (Task 4) | none — "do not modify files" |
-| | | | |
-| | | | |
+| OpenAI Codex | not displayed | Preliminary read-only inspection of 6b17caa | None during inspection |
+| OpenAI Codex | not displayed | Instructions, tests, implementation, local checks and commits | project/AGENTS.md, README.md, src/{risk.test,time,booking,contract,roomAvailability}.ts, evidence/ |
+| OpenAI Codex | not displayed | Proposed scores, design and release decisions, report and declaration | report.md except §10, AI_USAGE.md, submission.yml, .gitignore, PR-description.md |
 
-**The risk review ran in a mode where the assistant could not modify files, and `git status` showed
-no change afterwards:** yes / no
+Read-only enforcement: no. The preliminary inspection used read commands only and the working tree stayed clean. The same session retained write access. Codex composed the preliminary prompt. A separate student-led review using only pasted source is still required.
 
-**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** yes / no
+Personal verification of findings and review of diffs before acceptance: pending. The commits are proposals created by Codex under the local Git identity. No student approval is implied.
 
-**Every change to `project/` was reviewed by me as a diff before I accepted it:** yes / no
-<!-- Name anything you accepted without reading. -->
+AGENTS.md was read explicitly from disk. Automatic loading was not established.
 
-**`AGENTS.md`: the assistant loaded it by itself / I pasted it / I did not use it with an assistant:**
-<!-- Say which. The brief asks you to disclose a pasted file. -->
+Personal judgement and reflection: pending. Section 11 records stages of one request. Replace or supplement with actual student exchanges.
 
-**The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement,
-written by me:** yes / no
+Terminal outputs: real runs. Section 8 includes verbatim excerpts and evidence/ contains full logs.
+Data: fictional room only. Course identity fields appear in the required submission documents.
+Anything accepted without understanding: student to complete.
 
-**Every output in report.md was pasted from a real run, unedited:** yes / no
-
-**No real credentials, confidential data or personal data are anywhere in `sis-05/`:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
-
-Signed: <your name>
-Date:
+Signed: pending
+Date: pending

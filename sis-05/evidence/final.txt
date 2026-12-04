@@ -18,8 +18,8 @@ T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900
 
  Test Files  4 passed (4)
       Tests  46 passed (46)
-   Start at  19:24:41
-   Duration  230ms (transform 104ms, setup 0ms, collect 177ms, tests 17ms, environment 0ms, prepare 160ms)
+   Start at  19:26:41
+   Duration  234ms (transform 120ms, setup 0ms, collect 190ms, tests 17ms, environment 0ms, prepare 150ms)
 
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
@@ -33,5 +33,5 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.42 kB │ gzip:  0.28 kB
 dist/assets/index-BXRn6cDC.css    2.28 kB │ gzip:  0.95 kB
-dist/assets/index-6nYVWmZC.js   145.34 kB │ gzip: 46.98 kB
-✓ built in 276ms
+dist/assets/index-BAe4YsO_.js   145.35 kB │ gzip: 46.99 kB
+✓ built in 280ms
