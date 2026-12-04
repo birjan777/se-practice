@@ -1,44 +1,28 @@
-# AGENTS.md — Smart Campus Room Availability Checker
+# Smart Campus
 
-Instructions for any coding agent working in this project. Read this file before you change
-anything, and follow it over any general habit of yours.
+## Purpose and architecture
+Check one fictional room for a single day. Never reserve or persist bookings.
+src/main.tsx mounts App.tsx. contract.ts converts form inputs into minutes.
+booking.ts owns priority and interval comparisons. roomAvailability.ts and
+explain.ts are retained compatibility interfaces, outside the live form.
 
-## Project
+## Setup and safe commands
+Use Node 24 and npm 11. Install the reviewed lockfile in a disposable copy
+with npm ci --ignore-scripts --no-audit. From that copy run:
+- ./node_modules/.bin/vitest run
+- ./node_modules/.bin/tsc --noEmit
+- npm run build
+- npm run dev -- --host 127.0.0.1 (interactive local review only)
 
-A React + TypeScript page (Vite) that tells a student whether a campus room is free for a
-requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
-the tests are in `src/booking.test.ts`.
+## Coding conventions and test expectations
+Use typed pure functions. Keep UI text out of booking.ts. Preserve strict
+endpoint comparisons and validation priority. Add a failing regression test
+first. Run the full suite, type check and build. Report failures verbatim.
+Check desktop and narrow screens for UI changes.
 
-
-Use one fictional room with synthetic bookings only. Do not use real room names or timetables.
-
-## Acceptance contract
-
-- AC1 Reject start ≥ end and requests in the past.
-- AC2 Enforce the maximum allowed duration (120 minutes).
-- AC3 Reject a blocked room.
-- AC4 Reject overlapping bookings and allow requests that only touch at an endpoint.
-- AC5 Return Available / Unavailable without changing booking data.
-- AC6 Show clear availability and validation feedback on desktop and mobile.
-
-## Commands
-
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Tests: `npx vitest run`
-- Build: `npm run build`
-
-## You may
-
-- Edit any file in the project.
-- Add packages when a task needs them.
-- Do not add login, authentication or a database.
-- Do not store credentials or commit secrets.
-
-## Before you finish
-
-- Make sure the page still loads.
-- Run the tests (`npx vitest run`) and build (`npm run build`). Both must pass before proposing acceptance.
-- Do not deploy or publish the app externally.
-
-
+## Forbidden actions
+Never commit secrets or personal data. Never deploy to production.
+Never run destructive commands. Never change dependencies without human review.
+Do not publish the app, add authentication or connect a database.
+Work on an isolated branch. Stop on unexpected changes. Human approval of
+the diff and test evidence is required before merge.
