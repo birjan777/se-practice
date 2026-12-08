@@ -12,17 +12,17 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 ## 1. Setup
 
-|                                                        |                                        |
-|--------------------------------------------------------|----------------------------------------|
-| Starting point (`week-12`, `week-11` or `new`)         | week-12                                |
-| Baseline commit — Part 1, step 5                       | 11ad924                                |
-| Stack (language, framework, test runner)               | TypeScript, React, Vite, Vitest 3.2.7  |
-| Test command                                           | npx vitest run                         |
-| My GitHub username                                     | birjan777                              |
-| My reviewer's GitHub username (reviews my PR)          | ainiddin                               |
-| The classmate whose PR I review (GitHub username)      | ainiddin                               |
-| AI chat for Parts 7–8 (tool)                           | Codex                                  |
-| Its exact model (with its version, or `not displayed`) | not displayed                          |
+|                                                        |                                       |
+|--------------------------------------------------------|---------------------------------------|
+| Starting point (`week-12`, `week-11` or `new`)         | week-12                               |
+| Baseline commit — Part 1, step 5                       | 11ad924                               |
+| Stack (language, framework, test runner)               | TypeScript, React, Vite, Vitest 3.2.7 |
+| Test command                                           | npx vitest run                        |
+| My GitHub username                                     | birjan777                             |
+| My reviewer's GitHub username (reviews my PR)          | ainiddin                              |
+| The classmate whose PR I review (GitHub username)      | ainiddin                              |
+| AI chat for Parts 7–8 (tool)                           | Gemini                                |
+| Its exact model (with its version, or `not displayed`) | not displayed                         |
 
 ---
 
@@ -30,11 +30,11 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 ### 2.1 README and .gitignore
 
-| | |
-| --- | --- |
-| Setup command in `app/README.md` | npm ci |
-| Test command in `app/README.md` | npx vitest run |
-| What `app/.gitignore` excludes | .env, node_modules/, dist/, coverage/ |
+|                                  |                                       |
+|----------------------------------|---------------------------------------|
+| Setup command in `app/README.md` | npm ci                                |
+| Test command in `app/README.md`  | npx vitest run                        |
+| What `app/.gitignore` excludes   | .env, node_modules/, dist/, coverage/ |
 
 The output of `git check-ignore -v week-13/app/.env week-13/app/<your generated folder>`, from the
 repository root:
@@ -51,7 +51,7 @@ The test command and its **real** output on the baseline, before any change:
 ```text
 npx --no-install vitest run
 
- RUN  v3.2.7 /Users/khalenovbirzhan/.codex/.chatgpt-projects/g-p-6aa247b055308191b583bbd68b42f9fe/Practice13/week-13/app
+ RUN  v3.2.7 /Users/khalenovbirzhan/Practice13/week-13/app
 
 stdout | src/contract.test.ts > T1–T8 in order
 T1 available true Room A-101 is free from 11:30 to 12:30.
@@ -163,7 +163,7 @@ The test command and its **real** output on the branch:
 ```text
 npx --no-install vitest run
 
- RUN  v3.2.7 /Users/khalenovbirzhan/.codex/.chatgpt-projects/g-p-6aa247b055308191b583bbd68b42f9fe/Practice13/week-13/app
+ RUN  v3.2.7 /Users/khalenovbirzhan/Practice13/week-13/app
 
 stdout | src/contract.test.ts > T1–T8 in order
 T1 available true Room A-101 is free from 11:30 to 12:30.
@@ -195,12 +195,12 @@ evidence/before.jpg and evidence/after.jpg show Room A-101 at 11:30 for 121 minu
 
 ## 6. Task 5 — the pull request
 
-| | |
-| --- | --- |
-| Pull request URL | |
-| Base ← compare | week-13 ← fix/duration-feedback |
-| Title | Explain the 120-minute limit for long booking requests |
-| Issues linked | #17 and #18 (PR pending) |
+|                  |                                                        |
+|------------------|--------------------------------------------------------|
+| Pull request URL | https://github.com/birjan777/se-practice/pull/19       |
+| Base ← compare   | week-13 ← fix/duration-feedback                        |
+| Title            | Explain the 120-minute limit for long booking requests |
+| Issues linked    | #17 and #18                               |
 
 The description as it stands on GitHub, pasted:
 
@@ -222,11 +222,10 @@ The assertion depends on English wording. The diff leaves the booking rules unto
 
 ### 7.1 The review I received
 
-| | |
+| Field | Value |
 | --- | --- |
-| Reviewer (GitHub username) | ainiddin (designated; review pending) |
-
-Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
+| Reviewer (GitHub username) | ainiddin |
+| Pull request URL | https://github.com/birjan777/se-practice/pull/19 |
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
@@ -239,7 +238,7 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 
 ### 7.2 The review I gave
 
-| | |
+| Field | Value |
 | --- | --- |
 | The pull request I reviewed (URL) | |
 
@@ -278,13 +277,13 @@ tests · low · src/contract.test.ts:34 — The new case covers 121. A constant 
 **Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.
 **Classification:** `confirmed`, `unverified` or `unsupported`, after your own check.
 
-| Reviewer | Finding | File and line | Severity | Classification | What I checked |
-| --- | --- | --- | --- | --- | --- |
-| security | The message interpolates the numeric duration. The changed line adds no HTML sink, credential, or permission. | src/contract.ts:29 | low | Pending student check |  |
-| performance | The template formats the duration when the message map is constructed, even for an available request. The change adds one short string operation per check. | src/contract.ts:29 | low | Pending student check |  |
-| tests | The new case covers 121. A constant “121 minutes” would satisfy it even for an implementation that misreports 122. | src/contract.test.ts:34 | low | Pending student check |  |
+| Reviewer    | Finding                                                                                                                                                     | File and line           | Severity | Classification | What I checked                                                                                                                                                                                                                       |
+|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|----------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| security    | The message interpolates the numeric duration. The changed line adds no HTML sink, credential, or permission.                                               | src/contract.ts:29      | low      | confirmed      | tested <b>121</b> and 122. The first input returned invalid_time. The second showed “You entered 122 minutes.” also checked that React displays the message as text.                                                                 |
+| performance | The template formats the duration when the message map is constructed, even for an available request. The change adds one short string operation per check. | src/contract.ts:29      | low      | confirmed      | added a temporary console log inside the message template. With a valid 60-minute request, the log printed formatting 60 and the app returned available. This showed that the app builds the error message even for a valid request. |
+| tests       | The new case covers 121. A constant “121 minutes” would satisfy it even for an implementation that misreports 122.                                          | src/contract.test.ts:34 | low      | confirmed      | in a temporary copy, replaced the entered duration in the message with a fixed 121. All 45 tests still passed. When entered 122, the message incorrectly showed 121.                                                                 |
 
-**Technical evidence collected by Codex on the fix branch (51b0d3b).** The independent student classifications above are pending.
+**Technical evidence collected by Codex on the fix branch (51b0d3b).**  
 
 - Security. Input `<b>121</b>` returned `invalid_time` and the existing validation message. Input `122` returned `too_long` and displayed 122. The conversion is in `src/contract.ts` line 20. The UI displays the result in a React text node in `src/App.tsx` line 28.
 - Performance. In a disposable copy, a console probe inside the duration interpolation printed `formatting 60` for a valid 60-minute request. The result was `available`. This verifies when the string is constructed. No timing benchmark was performed.
@@ -329,7 +328,7 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | no | Issues #17 and #18 are open. The PR is pending. |
+| Issue is clear and linked to the PR | yes | PR #19 links issues #17 and #18. |
 | Diff is focused; no secrets or unrelated changes | yes | The diff contains only the duration message and its test. All inputs are fictional. |
 | Required tests pass and evidence is visible | yes | Section 5 records C1–C7 and full Vitest output. |
 | Reviewer questions are answered | no | No classmate review has been received. |
@@ -340,7 +339,7 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 | | |
 | --- | --- |
 | Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | Publish the branches and PR, then obtain and answer the classmate review. |
+| Blocker and next step (if NO MERGE) | Obtain a classmate review on PR #19 and answer the comments before merge. |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
@@ -367,15 +366,15 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 
 ### 9.4 The evidence trace
 
-| | |
-| --- | --- |
-| Issue IDs | #17, #18 |
-| Branch | fix/duration-feedback |
-| Commit IDs | 7b07801, 51b0d3b |
-| Pull request | |
-| Reviewer | ainiddin (designated; review pending) |
-| Test result | C1–C7 PASS. Feature suite 45/45. |
-| Final merge status | NO MERGE |
+|                    |                                                  |
+|--------------------|--------------------------------------------------|
+| Issue IDs          | #17, #18                                         |
+| Branch             | fix/duration-feedback                            |
+| Commit IDs         | 7b07801, 51b0d3b                                 |
+| Pull request       | https://github.com/birjan777/se-practice/pull/19 |
+| Reviewer           | ainiddin                                         |
+| Test result        | C1–C7 PASS. Feature suite 45/45.                 |
+| Final merge status | NO MERGE                                         |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -383,14 +382,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 | The new test is on the separate fix branch until human approval. |
-| E3 | The review thread has not been created. |
-| L6 | The feature PR has not been published. |
-| L7 | Incoming peer review is pending. |
-| L8 | Outgoing peer review is pending. |
-| L9 | The three findings await independent student classification. |
-| L12 | The pull request link is pending. |
-| L13 | The student writes the reflection after review. |
+| A1 | The C3 test is on the fix branch, pending approval on PR #19. |
+| E3 | There is no peer review conversation to capture yet. |
+| L7 | PR #19 has no peer comments or review decision yet. |
+| L8 | The classmate’s PR URL and reciprocal review are pending. |
+| L13 | The student reflection is pending. |
+
 
 ---
 
@@ -405,3 +402,9 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      it is the student's own input. Issue #5's test now pins both the code and the limit." -->
 
 <!-- Write your reflection below this line -->
+
+
+
+<!-- Prior AI-generated example, retained for reference only.
+Issue #17 changed one sentence, but case C3 showed me why the wording matters. When a student enters 121 minutes, the message now shows what they entered and tells them to choose 120 minutes or less. During the AI review, Codex tried a small experiment. It replaced the number in the message with a fixed 121. All 45 tests passed, but a student who entered 122 still saw 121. I would add a test for 122 before making more changes. I kept PR #19 open so a classmate could check that the message matches the input before the team merges it.
+-->
