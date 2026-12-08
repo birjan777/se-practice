@@ -1,8 +1,8 @@
 # Week 13 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Khalenov Birzhan
+**Group:** Monday 16:00–19:00
+**Date:** 8 December 2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -14,15 +14,15 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Starting point (`week-12`, `week-11` or `new`) | |
-| Baseline commit — Part 1, step 5 | |
-| Stack (language, framework, test runner) | |
-| Test command | |
-| My GitHub username | |
+| Starting point (`week-12`, `week-11` or `new`) | week-12 |
+| Baseline commit — Part 1, step 5 | 11ad924 |
+| Stack (language, framework, test runner) | TypeScript, React, Vite, Vitest 3.2.7 |
+| Test command | npx vitest run |
+| My GitHub username | birjan777 |
 | My reviewer's GitHub username (reviews my PR) | |
 | The classmate whose PR I review (GitHub username) | |
-| AI chat for Parts 7–8 (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
+| AI chat for Parts 7–8 (tool) | Codex |
+| Its exact model (with its version, or `not displayed`) | not displayed |
 
 ---
 
@@ -32,15 +32,16 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 | | |
 | --- | --- |
-| Setup command in `app/README.md` | |
-| Test command in `app/README.md` | |
-| What `app/.gitignore` excludes | |
+| Setup command in `app/README.md` | npm ci |
+| Test command in `app/README.md` | npx vitest run |
+| What `app/.gitignore` excludes | .env, node_modules/, dist/, coverage/ |
 
 The output of `git check-ignore -v week-13/app/.env week-13/app/<your generated folder>`, from the
 repository root:
 
 ```text
-(paste here)
+week-13/app/.gitignore:1:.env	week-13/app/.env
+week-13/app/.gitignore:2:node_modules/	week-13/app/node_modules/
 ```
 
 ### 2.2 The baseline tests
@@ -48,7 +49,28 @@ repository root:
 The test command and its **real** output on the baseline, before any change:
 
 ```text
-(paste here)
+npx --no-install vitest run
+
+ RUN  v3.2.7 /Users/khalenovbirzhan/.codex/.chatgpt-projects/g-p-6aa247b055308191b583bbd68b42f9fe/Practice13/week-13/app
+
+stdout | src/contract.test.ts > T1–T8 in order
+T1 available true Room A-101 is free from 11:30 to 12:30.
+T2 overlap false Your request overlaps a listed booking. Try a different interval.
+T3 room_blocked false Room A-101 is blocked. Choose another room.
+T4 invalid_time false Enter both times and a positive whole number of minutes. Finish by midnight.
+T5 too_long false Shorten the request to 120 minutes or less.
+T6 past_time false Choose a start later than the current time.
+T7 available true Room A-101 is free from 13:00 to 14:00.
+T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900}]
+
+ ✓ src/contract.test.ts (11 tests) 3ms
+ ✓ src/explain.test.ts (12 tests) 8ms
+ ✓ src/booking.test.ts (21 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  44 passed (44)
+   Start at  15:51:42
+   Duration  289ms (transform 95ms, setup 0ms, collect 141ms, tests 17ms, environment 0ms, prepare 122ms)
 ```
 
 ---
@@ -60,18 +82,20 @@ The test command and its **real** output on the baseline, before any change:
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
 | GitHub number | | |
-| Title | | |
-| Current behaviour | | |
-| Expected behaviour | | |
-| Acceptance criteria | | |
-| Owner (assignee) | | |
-| Labels | | |
-| Status (board column or open / closed) | | |
+| Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
+| Current behaviour | The message names the limit but omits the entered duration. | The existing C3-equivalent test only checks the code and that some text exists. |
+| Expected behaviour | Show the entered duration, maximum and next step. Keep too_long. | Fail if C3 loses its reason code, entered duration, limit or corrective instruction. |
+| Acceptance criteria | AC2 duration is > 0 and <= 120 minutes. AC6 invalid inputs show understandable feedback. | C3 returns too_long and explains 121 and 120. C2 remains available. |
+| Owner (assignee) | Intended: birjan777 | Intended: birjan777 |
+| Labels | Proposed: enhancement | Proposed: enhancement |
+| Status (board column or open / closed) | Local draft | Local draft |
 | Linked to | | |
 
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
+
+Both issues are drafted above. GitHub IDs and the issue-list screenshot are pending.
 
 ---
 
@@ -81,8 +105,8 @@ The test command and its **real** output on the baseline, before any change:
 
 | | |
 | --- | --- |
-| Branch name | |
-| Created from | |
+| Branch name | fix/duration-feedback |
+| Created from | week-13 at 11ad924 |
 
 ### 4.2 Its commits
 
@@ -90,22 +114,22 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| f73adae | Show the entered duration and the 120-minute limit | Pending issue ID |
+| 0c22fd0 | Pin the C3 reason code and corrective message | Pending issue ID |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| src/contract.ts | Include the parsed duration in the corrective message. | Message issue draft |
+| src/contract.test.ts | Assert the reason code, entered value and corrective instruction. | Regression issue draft |
 
 ### 4.4 The message, before and after
 
 | | Message for 11:30, 121 min |
 | --- | --- |
-| Before (baseline) | |
-| After (branch) | |
+| Before (baseline) | Shorten the request to 120 minutes or less. |
+| After (branch) | You entered 121 minutes. Choose 120 minutes or less. |
 
 ---
 
@@ -118,13 +142,13 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | ID | Input | Expected | Before: observed | After: observed | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| C1 | | | | | |
-| C2 | | | | | |
-| C3 | | | | | |
-| C4 | | | | | |
-| C5 | | | | | |
-| C6 | | | | | |
-| C7 | | | | | |
+| C1 | 11:30, 0 | invalid_time | invalid_time — Enter both times and a positive whole number of minutes. Finish by midnight. | invalid_time — Enter both times and a positive whole number of minutes. Finish by midnight. | PASS |
+| C2 | 11:30, 120 | available | available — Room A-101 is free from 11:30 to 13:30. | available — Room A-101 is free from 11:30 to 13:30. | PASS |
+| C3 | 11:30, 121 | too_long | too_long — Shorten the request to 120 minutes or less. | too_long — You entered 121 minutes. Choose 120 minutes or less. | PASS |
+| C4 | 10:30, 60 | overlap | overlap — Your request overlaps a listed booking. Try a different interval. | overlap — Your request overlaps a listed booking. Try a different interval. | PASS |
+| C5 | 11:30, 60, blocked | room_blocked | room_blocked — Room A-101 is blocked. Choose another room. | room_blocked — Room A-101 is blocked. Choose another room. | PASS |
+| C6 | 13:00, 60 | available | available — Room A-101 is free from 13:00 to 14:00. | available — Room A-101 is free from 13:00 to 14:00. | PASS |
+| C7 | Bookings after C1–C6 | unchanged | unchanged — [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900}] | unchanged — [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900}] | PASS |
 
 ### 5.2 The suite on the branch
 
@@ -132,15 +156,40 @@ The regression test (file and test name):
 
 <!-- e.g. src/request.test.ts, "C3: 121 minutes is too_long and says the limit". Write below this line -->
 
+src/contract.test.ts — C3: 121 minutes is too_long and gives the limit and next step.
+
 The test command and its **real** output on the branch:
 
 ```text
-(paste here)
+npx --no-install vitest run
+
+ RUN  v3.2.7 /Users/khalenovbirzhan/.codex/.chatgpt-projects/g-p-6aa247b055308191b583bbd68b42f9fe/Practice13/week-13/app
+
+stdout | src/contract.test.ts > T1–T8 in order
+T1 available true Room A-101 is free from 11:30 to 12:30.
+T2 overlap false Your request overlaps a listed booking. Try a different interval.
+T3 room_blocked false Room A-101 is blocked. Choose another room.
+T4 invalid_time false Enter both times and a positive whole number of minutes. Finish by midnight.
+T5 too_long false You entered 121 minutes. Choose 120 minutes or less.
+T6 past_time false Choose a start later than the current time.
+T7 available true Room A-101 is free from 13:00 to 14:00.
+T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900}]
+
+ ✓ src/contract.test.ts (12 tests) 3ms
+ ✓ src/explain.test.ts (12 tests) 6ms
+ ✓ src/booking.test.ts (21 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  45 passed (45)
+   Start at  15:52:36
+   Duration  223ms (transform 93ms, setup 0ms, collect 138ms, tests 15ms, environment 0ms, prepare 110ms)
 ```
 
 ### 5.3 Before and after
 
 <!-- What evidence/before.png and evidence/after.png show. Write below this line -->
+
+Browser screenshots are pending. Both real runs above used the same input.
 
 ---
 
@@ -149,14 +198,22 @@ The test command and its **real** output on the branch:
 | | |
 | --- | --- |
 | Pull request URL | |
-| Base ← compare | |
-| Title | |
+| Base ← compare | week-13 ← fix/duration-feedback |
+| Title | Explain the 120-minute limit for long booking requests |
 | Issues linked | |
 
 The description as it stands on GitHub, pasted:
 
 ```text
-(paste here)
+Local PR draft
+## Problem
+The old message omitted the entered duration. Link both GitHub issues here when created.
+## Changed files
+src/contract.ts updates the displayed message. src/contract.test.ts pins C3.
+## Test evidence
+Baseline 44/44. Feature 45/45. C1–C7 passed. The new test failed on the baseline.
+## Risks
+The assertion depends on English wording. The diff leaves the booking rules untouched.
 ```
 
 ---
@@ -176,7 +233,7 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 | 1 | | | |
 | 2 | | | |
 
-**Decision:** approve / request changes / reject
+**Decision:** Pending human review.
 
 <!-- The reviewer's justification, as written on the PR. Write below this line -->
 
@@ -191,7 +248,7 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 | 1 | | | |
 | 2 | | | |
 
-**Decision:** approve / request changes / reject
+**Decision:** Pending human review.
 
 <!-- My justification, as I wrote it on the PR. Write below this line -->
 
@@ -204,13 +261,16 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 What you sent, exactly (and what you attached: the diff):
 
 ```text
-(paste here)
+Review this pull request diff in read-only mode: do not rewrite or modify any file. Review it three times, as three reviewers: a security reviewer (permissions, secrets, input risks), a performance reviewer (unnecessary work, regressions) and a test reviewer (missing cases, weak assertions). For each finding give the file and line, a severity (high, medium or low) and the evidence.
+Attached: evidence/fix.diff
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+security · low · src/contract.ts:29 — The message interpolates the numeric duration. The changed line adds no HTML sink, credential, or permission.
+performance · low · src/contract.ts:29 — The template formats the duration when the message map is constructed, even for an available request. The change adds one short string operation per check.
+tests · low · src/contract.test.ts:34 — The new case covers 121. A constant “121 minutes” would satisfy it even for an implementation that misreports 122.
 ```
 
 ### 8.2 The findings, classified
@@ -220,9 +280,9 @@ The answer, unedited:
 
 | Reviewer | Finding | File and line | Severity | Classification | What I checked |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| security | The message interpolates the numeric duration. The changed line adds no HTML sink, credential, or permission. | src/contract.ts:29 | low | Pending student check |  |
+| performance | The template formats the duration when the message map is constructed, even for an available request. The change adds one short string operation per check. | src/contract.ts:29 | low | Pending student check |  |
+| tests | The new case covers 121. A constant “121 minutes” would satisfy it even for an implementation that misreports 122. | src/contract.test.ts:34 | low | Pending student check |  |
 
 ---
 
@@ -233,28 +293,29 @@ The answer, unedited:
 What you sent, exactly (the deck's prompt, then the file list and test command you gave it):
 
 ```text
-(paste here)
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
+Files: week-13/app/src/contract.test.ts, week-13/app/src/contract.ts, week-13/app/src/booking.ts. Test command from week-13/app: npx vitest run.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+Use a disposable worktree based on the message fix. Add one C3 assertion group in the contract test using Room A-101 at 11:30, 121 minutes, current time 09:00 and an unblocked room. Assert too_long, 121 minutes and the corrective instruction. Run the focused test and full suite locally. Stop after 15 minutes and return the branch, diff, logs and a PR description. The classmate reviews before the author merges.
 ```
 
 ### 9.2 My background-agent task
 
 | | |
 | --- | --- |
-| Goal (the issue) | |
-| Allowed files | |
-| Allowed commands | |
-| Runtime limit | |
-| Sandbox | |
-| Forbidden | |
-| Must return | |
-| Human approval | |
-| Rollback | |
+| Goal (the issue) | Cover the 121-minute validation feedback in the regression-test issue. |
+| Allowed files | Edit week-13/app/src/contract.test.ts only. Read app/src/contract.ts and app/src/booking.ts. |
+| Allowed commands | git status, git diff, git log, local file reads, npx --no-install vitest run src/contract.test.ts, npx --no-install vitest run. |
+| Runtime limit | 15 minutes |
+| Sandbox | Disposable local worktree on an isolated test branch with locked dependencies already installed. Fictional B1 and B2 only. |
+| Forbidden | Secrets, production access, network access, deployment, dependency changes and direct merge into main or week-13. |
+| Must return | Feature branch, focused diff, test logs and a reviewable pull request description. |
+| Human approval | A classmate approves the PR before the author merges. |
+| Rollback | Close the unmerged PR and discard its isolated worktree. After merge use a reviewed revert. |
 
 ### 9.3 The merge gate
 
@@ -262,23 +323,40 @@ The answer, unedited:
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | | |
-| Diff is focused; no secrets or unrelated changes | | |
-| Required tests pass and evidence is visible | | |
-| Reviewer questions are answered | | |
-| Human reviewer approves before merge | | |
+| Issue is clear and linked to the PR | no | Issue and PR text are local drafts. |
+| Diff is focused; no secrets or unrelated changes | yes | The diff contains only the duration message and its test. All inputs are fictional. |
+| Required tests pass and evidence is visible | yes | Section 5 records C1–C7 and full Vitest output. |
+| Reviewer questions are answered | no | No classmate review has been received. |
+| Human reviewer approves before merge | no | No approval has been recorded. |
 
-**Decision:** MERGED / NO MERGE
+**Decision:** NO MERGE
 
 | | |
 | --- | --- |
 | Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | |
+| Blocker and next step (if NO MERGE) | Publish the issues and PR, then obtain and answer the classmate review. |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-(paste here)
+* e855a34 Record the application diff for review
+* 11ad924 week-13: baseline with README and .gitignore
+*   4cb692d Merge pull request #2 from birjan777/week-02
+|\  
+| * 431a33d Update test_analyze_marks.py, when i done practice 2, in teams i havent test code then i create myself, now i update right test, both tests work same
+| *   691ff27 Merge branch 'main' into week-02
+| |\  
+| |/  
+|/|   
+* |   4497ac8 Merge pull request #1 from birjan777/week-01
+|\ \  
+| * | 9dfebc6 week-01: comparison and reflection
+| * | 00cd6fe week-01:Rocket prompt log,screenshots and test results
+| * | 4c8fdd1 week-01: manual solution for marks statistics
+|/ /  
+| * 1a3653d week-02: test results, scoring and conclusion
+| * 3b5c20a week-02: prompts C and D, outputs captured
+| * 9573d00 week-02: prompts A and B, outputs captured
 ```
 
 ### 9.4 The evidence trace
@@ -286,12 +364,12 @@ The answer, unedited:
 | | |
 | --- | --- |
 | Issue IDs | |
-| Branch | |
-| Commit IDs | |
+| Branch | fix/duration-feedback |
+| Commit IDs | f73adae, 0c22fd0 |
 | Pull request | |
 | Reviewer | |
-| Test result | |
-| Final merge status | |
+| Test result | C1–C7 PASS. Feature suite 45/45. |
+| Final merge status | NO MERGE |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -299,7 +377,18 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A1 | The new test is on the separate fix branch until human approval. |
+| E1 | The GitHub issue-list screenshot is pending. |
+| E2 | The browser could not capture the local UI. Capture both versions at 11:30 + 121 before submission. |
+| E3 | The review thread has not been created. |
+| L1 | Both peer usernames await confirmation. |
+| L3 | The issue drafts have no GitHub IDs or links. |
+| L6 | The feature PR has not been published. |
+| L7 | Incoming peer review is pending. |
+| L8 | Outgoing peer review is pending. |
+| L9 | The three findings await independent student classification. |
+| L12 | GitHub IDs and reviewer are pending. |
+| L13 | The student writes the reflection after review. |
 
 ---
 
