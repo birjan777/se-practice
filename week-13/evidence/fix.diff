@@ -1,0 +1,28 @@
+diff --git a/week-13/app/src/contract.test.ts b/week-13/app/src/contract.test.ts
+index 8d00ab7..a82db1c 100644
+--- a/week-13/app/src/contract.test.ts
++++ b/week-13/app/src/contract.test.ts
+@@ -27,3 +27,10 @@ test.each([
+ ])('%s + %s', (start,duration,code) => {
+   expect(check(start,duration,false,'09:00').reasonCode).toBe(code);
+ });
++
++test('C3: 121 minutes is too_long and gives the limit and next step', () => {
++  const result = check('11:30', '121', false, '09:00');
++  expect(result.reasonCode).toBe('too_long');
++  expect(result.message).toContain('121 minutes');
++  expect(result.message).toContain('Choose 120 minutes or less');
++});
+diff --git a/week-13/app/src/contract.ts b/week-13/app/src/contract.ts
+index 7fff635..2d7ef9e 100644
+--- a/week-13/app/src/contract.ts
++++ b/week-13/app/src/contract.ts
+@@ -26,7 +26,7 @@ export function check(start: string, durationMinutes: string, roomBlocked: boole
+   const messages = {
+     invalid_time: 'Enter both times and a positive whole number of minutes. Finish by midnight.',
+     past_time: 'Choose a start later than the current time.',
+-    too_long: 'Shorten the request to 120 minutes or less.',
++    too_long: `You entered ${duration} minutes. Choose 120 minutes or less.`,
+     room_blocked: 'Room A-101 is blocked. Choose another room.',
+     overlap: 'Your request overlaps a listed booking. Try a different interval.',
+     available: 'Room A-101 is free from ' + start + ' to ' + clock(end) + '.',
