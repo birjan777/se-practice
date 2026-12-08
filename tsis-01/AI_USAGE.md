@@ -13,7 +13,7 @@
 
 **No student ID, home address, phone number, grades or documents are published:** Yes for the prepared public upload package. Required student metadata stays outside it.
 
-**I have permission for every photo or detail about another person on the site:** Yes. At my request, Codex replaced the dombyra illustration with my supplied portrait and cropped out the other person.
+**I have permission for every photo or detail about another person on the site:** Yes. At my request, Codex replaced the dombyra illustration with my supplied portrait and initially cropped the image. I then confirmed permission and asked Codex to restore the full square photo.
 
 **I reviewed every translation myself; automated translation only assisted:** No student attestation yet. Codex drafted and checked localized strings.
 

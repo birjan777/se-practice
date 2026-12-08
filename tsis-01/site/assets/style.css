@@ -93,4 +93,4 @@ footer { justify-content: space-between; padding-block: 1.4rem; font-size: .88re
 @media (max-width: 640px) { .personal { grid-template-columns: 1fr; } }
 
 .portrait { width: min(100%, 22rem); justify-self: center; overflow: hidden; }
-.portrait img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
+.portrait img { width: 100%; height: auto; }

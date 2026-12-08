@@ -105,7 +105,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Learning portfolio | present | present | present | Student-selected subjects and study goals | Original descriptions |
 | Contact | present | present | present | Student-selected public account | Direct link only |
 | School activities | present | present | present | Author confirmed dombyra performances, school concerts and debates | Explicit instruction to include these facts |
-| Visual design | present | present | present | Author-supplied portrait, layout and CSS | The author requested the portrait; only the author appears in the crop |
+| Visual design | present | present | present | Author-supplied portrait, layout and CSS | The author confirmed permission to use the full photo |
 
 ### 3.2 Personal details
 
@@ -114,7 +114,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Public display name | public | Use the approved spelling. |
 | Current program | public | Gives context to the projects. |
 | Contact account | public | Only the selected professional link. |
-| School name and original group photo | omitted | The published portrait shows only the author. |
+| School name | omitted | The author chose to share school activities without naming the school. |
 | Dombyra performances and school debates | public | The author explicitly requested publication of both. |
 | Private identifiers and records | private | Exclude from all site assets and links. |
 
@@ -207,7 +207,7 @@ Implementation exchange. Work only under TSIS01-work/tsis-01/site/ in this works
 | Unused code | Removed the first prototype’s projector artwork after the author supplied a personal music theme. |
 | Placeholder text | Checked generated locale pages for template tokens and sample names. The final pages use localized project examples. |
 | Fabricated claims | Removed the unsupported projector-stock example and checked Equipment Desk against SIS-06. |
-| Exposed secrets | The public release contains only generated HTML, local scripts, CSS and the cropped portrait. |
+| Exposed secrets | The public release contains only generated HTML, local scripts, CSS and the original square photo. |
 | Unnecessary packages | Python standard library builds the site. The browser downloads no framework or external package. |
 
 ## 6. Task 5 — the three-language experience
