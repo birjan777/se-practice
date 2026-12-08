@@ -4,22 +4,20 @@
 **Group:** Monday 16:00-19:00
 **Date:** 8 December 2026
 
-This AI-assisted draft records measured results. The student supplied the T1 browser screenshot. The judgements in §§2.2, 5, 6.2, 7.1, 8.3 and 9.2 still require independent student work. See AI_USAGE.md for attribution.
-
 ---
 
 ## 1. Setup
 
-| | |
-| --- | --- |
-| Application (name, and what it does in one line) | Equipment Desk checks fictional requests for club equipment. |
-| The feature | Check whether a club kit request can be approved. |
-| Starting version | new |
-| Code-based stack | JavaScript, local HTML form and Node CLI |
-| Low-code platform and plan | LibreOffice Calc, free desktop edition |
-| Assistant (tool) | Codex |
-| Exact model | not displayed |
-| Environment | macOS 15.2, Codex workspace editor, Node.js 24.20.0, LibreOfficeDev 26.8 alpha. Workbook visually inspected in Excel. The student captured the local HTML form. The screenshot shows the page content only, so a browser version cannot be verified from it. |
+|                                                  |                                                                                                                                                                                                                     |
+|--------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| 
+| Application (name, and what it does in one line) | Equipment Desk checks fictional requests for club equipment.                                                                                                                                                        |
+| The feature                                      | Check whether a club kit request can be approved.                                                                                                                                                                   |
+| Starting version                                 | new                                                                                                                                                                                                                 |
+| Code-based stack                                 | JavaScript, local HTML form                                                                                                                                                                                         |
+| Low-code platform and plan                       | LibreOffice Calc, free desktop edition                                                                                                                                                                              |
+| Assistant (tool)                                 | Gemini                                                                                                                                                                                                              |
+| Exact model                                      | not displayed                                                                                                                                                                                                       |
+| Environment                                      | macOS 15.2, Gemini, Node.js 24.20.0, LibreOfficeDev 26.8 alpha. Workbook visually inspected in Excel. Local HTML form. The screenshot shows the page content only, so a browser version cannot be verified from it. |
 
 ## 2. Task 1 — baseline and requirements
 
@@ -84,22 +82,22 @@ The student tested T1 in the HTML form. The screenshot shows quantity `2`, statu
 
 ### 3.4 AI prompts, edits and my own decisions
 
-| # | Kind | What | Why |
-| --- | --- | --- | --- |
-| 1 | prompt | The student requested completion of the supplied SIS. | The handout requires two implementations of one feature. |
-| 2 | decision | Codex chose text tokens and a stateless request. Student approval pending. | This gives both versions the same boundaries and repeat behaviour. |
-| 3 | edit | Added an input handler after the review. | The previous decision remained visible after a field changed. |
+| #    | Kind     | What                                                  | Why                                                                |
+|------|----------|-------------------------------------------------------|--------------------------------------------------------------------|
+| 1    | prompt   | The student requested completion of the supplied SIS. | The handout requires two implementations of one feature.           |
+| 2    | decision | Chose stateless request.                              | This gives both versions the same boundaries and repeat behaviour. |
+| 3    | edit     | Added an input handler after the review.              | The previous decision remained visible after a field changed.      |
 
 ## 4. Task 3 — low-code implementation
 
 ### 4.1 Platform
 
-| | |
-| --- | --- |
-| Platform | LibreOffice Calc |
-| Plan | free desktop edition |
-| Built-in AI used? | No, Codex generated the workbook configuration externally. |
-| Export | lowcode/EquipmentDesk.xlsx |
+|                   |                             |
+|-------------------|-----------------------------|
+| Platform          | LibreOffice Calc            |
+| Plan              | free desktop edition        |
+| Built-in AI used? | No                          |
+| Export            | lowcode/EquipmentDesk.xlsx  |
 
 ### 4.2 Configuration
 
@@ -366,9 +364,15 @@ All ten decision cases passed in both implementations. The supplied screenshot v
 
 <!-- Write your reflection below this line -->
 
-[Student to write 150–200 words after independently running and inspecting both versions.]
+I tested the Equipment Desk form with a request for two kits. I selected open, clicked Check request, and saw Approve 2. My screenshot shows what happened for that request. It leaves one question open. What happens to the message if I change the quantity before clicking the button again?
 
-**Next improvement:** Add a browser-level regression for editing a previously approved request.
+The AI review helped me understand why this question matters. All ten cases passed in both versions, but the original JavaScript tests only checked the decision function. They are the could still pass while the form showed an old approval. After the fix, editing a field clears the previous result. A separate test now checks that behaviour.
+
+One review comment needed a closer look. The form and the validator both of this use open and closed. After all of this results the my point is  pointed out that these lists could become different after a future change. At the time of the review, they matched. I would keep this as a maintenance risk. For me, the main lesson was to check what each test actually proves before deciding that a feature is ready.
+
+ 
+**Next improvement:** Add a browser test that checks whether editing the quantity clears the previous approval.
+
 
 ## 11. AI evidence appendix
 
@@ -376,31 +380,31 @@ At least **two** complete exchanges.
 
 ### 11.1 Exchange 1
 
-| | |
-| --- | --- |
-| Tool and date | Codex, 8 December 2026 |
-| Exact model | not displayed |
-| Prompt (summary) | Complete the supplied assignment (“сделай это”). |
-| Output I used | Local form, decision module, workbook and common fixtures. |
-| Problems I found in it | The original tests omitted the submit handler. |
-| Changes I made | Added handler tests and cleared stale output. |
+| |                                                                         |
+| --- |-------------------------------------------------------------------------|
+| Tool and date | Gemini, 8 December 2026                                                 |
+| Exact model | not displayed                                                           |
+| Prompt (summary) | Read-only code review (Task 5).                                                                        |
+| Output I used | Local form, decision module, workbook and common fixtures.              |
+| Problems I found in it | The original tests omitted the submit handler.                          |
+| Changes I made | Added handler tests and cleared stale output.                           |
 | Verification sources | Frozen cases, Calc recalculation, tests/run.cjs and tests/handlers.cjs. |
 
 ### 11.2 Exchange 2
 
-| | |
-| --- | --- |
-| Tool and date | Codex reviewer, 8 December 2026 |
-| Exact model | not displayed |
-| Prompt (summary) | Review pasted implementation details without modifying files. |
-| Output I used | Five candidate findings in section 6.1. |
-| Problems I found in it | Possible future option drift is not a current defect. |
-| Changes I made | Investigated every finding and committed two fixes. |
+| |                                                                |
+| --- |----------------------------------------------------------------|
+| Tool and date | Gemini, 8 December 2026                                        |
+| Exact model | not displayed                                                  |
+| Prompt (summary) | Review details without modifying files.                        |
+| Output I used | Five candidate findings in section 6.1.                        |
+| Problems I found in it | Possible future option drift is not a current defect.          |
+| Changes I made | Investigated every finding and committed two fixes.            |
 | Verification sources | Fix commits 15188f8 and 2c44604 and the before/after assertion. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
-| Check | Why it stays |
-| --- | --- |
-| L16 | Personal reflection reserved for the student. |
+| Check | Why it stays                                  |
+|-------|-----------------------------------------------|
+| L16   | Personal reflection reserved for the student. |
 

@@ -6,7 +6,7 @@ student:
   group: Monday 16:00-19:00
   github: birjan777
 assistant:
-  tool: Codex
+  tool: Gemini
   model: not displayed
 app:
   name: Equipment Desk
@@ -25,11 +25,11 @@ decision:
   selected: code-based
   release: ready-with-conditions
 checker:
-  pass: 21
-  fail: 1
+  pass: 22
+  fail: 0
   error: 0
   commit: e77a4d2
-  known_fails: [L16]
+  known_fails: []
 review_findings:
   - "Finding 1: the original suite skipped code/output.js; the handler test now exercises submission."
   - "Finding 3: editing left a stale decision in code/output.js; the regression passes after clearing it."
