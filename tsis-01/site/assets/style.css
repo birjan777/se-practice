@@ -22,7 +22,8 @@ a:hover { color: var(--blue); }
 .brand { gap: .65em; font-size: 1.18rem; font-weight: bold; margin-right: auto; }
 .brand, nav a { text-decoration: none; }
 .mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--blue); color: white; font-size: 1.55rem; letter-spacing: -.1em; padding-right: .1em; }
-.sections { gap: clamp(.8rem, 2vw, 2rem); }
+.sections { gap: clamp(.6rem, 1.15vw, 1.2rem); flex-wrap: wrap; }
+.sections a { white-space: nowrap; }
 nav a { padding-block: .65rem; font-size: .875rem; }
 nav a:hover { text-decoration: underline; }
 .languages { border-left: 1px solid var(--rule); padding-left: 1rem; gap: .3rem; }
@@ -58,7 +59,7 @@ dt { margin: 1.1rem 0 .25rem; }
 .notes .eyebrow { margin-bottom: .5rem; }
 .contact { display: inline-block; margin: 0 0 .6rem; font-weight: bold; }
 footer { justify-content: space-between; padding-block: 1.4rem; font-size: .88rem; }
-@media (max-width: 800px) {
+@media (max-width: 1150px) {
   .mast { flex-wrap: wrap; gap: .3rem 1.2rem; padding-block: .8rem .45rem; }
   .sections { order: 3; width: 100%; flex-wrap: wrap; }
   .languages { border: 0; padding-left: 0; }

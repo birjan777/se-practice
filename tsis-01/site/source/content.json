@@ -6,7 +6,7 @@
     "skip": "Skip to content",
     "nav": "Main navigation",
     "languages": "Language",
-    "about": "About",
+    "about": "About me",
     "projects": "Projects",
     "learning": "Learning",
     "contact": "Contact",
@@ -46,7 +46,16 @@
     "invalid": "Enter a whole number from 1 to 4.",
     "accept": "Request accepted. The desk is open.",
     "decline": "Request declined. The desk is closed.",
-    "nojs": "Enable JavaScript to try the checker."
+    "nojs": "Enable JavaScript to try the checker.",
+    "home": "Home",
+    "education": "Education",
+    "skills": "Skills",
+    "hobbies": "Interests",
+    "achievements": "Achievements",
+    "plans": "Plans",
+    "about_body": "I am interested in how programs use data to make decisions. In my projects I like working through specific examples and checking what happens at the boundaries.",
+    "education_body": "I study Information Systems at the Kazakh-British Technical University. My courses include databases and software engineering.",
+    "achievement_body": "For Equipment Desk, I compared two versions of the same rule in JavaScript and a spreadsheet. Both passed all ten shared test cases."
   },
   "ru": {
     "name": "Биржан",
@@ -95,7 +104,16 @@
     "invalid": "Введите целое число от 1 до 4.",
     "accept": "Заявка принята. Пункт выдачи открыт.",
     "decline": "Заявка отклонена. Пункт выдачи закрыт.",
-    "nojs": "Чтобы проверить заявку, включите JavaScript."
+    "nojs": "Чтобы проверить заявку, включите JavaScript.",
+    "home": "Главная",
+    "education": "Образование",
+    "skills": "Навыки",
+    "hobbies": "Увлечения",
+    "achievements": "Достижения",
+    "plans": "Планы",
+    "about_body": "Я интересуюсь тем, как программы работают с данными и помогают принимать решения. Поэтому в проектах люблю разбирать конкретные примеры и проверять граничные случаи.",
+    "education_body": "Учусь в Казахстанско-Британском техническом университете по специальности «Информационные системы». Изучаю базы данных и разработку программного обеспечения.",
+    "achievement_body": "Для Equipment Desk я сравнил две реализации одного правила: на JavaScript и в электронной таблице. Обе прошли все десять общих тестов."
   },
   "kk": {
     "name": "Біржан",
@@ -104,7 +122,7 @@
     "skip": "Мазмұнға өту",
     "nav": "Негізгі мәзір",
     "languages": "Тіл",
-    "about": "Өзім туралы",
+    "about": "Мен туралы",
     "projects": "Жобалар",
     "learning": "Оқу",
     "contact": "Байланыс",
@@ -144,6 +162,15 @@
     "invalid": "1 мен 4 аралығындағы бүтін санды енгізіңіз.",
     "accept": "Өтінім қабылданды. Тарату орны ашық.",
     "decline": "Өтінім қабылданбады. Тарату орны жабық.",
-    "nojs": "Өтінімді тексеру үшін JavaScript қосыңыз."
+    "nojs": "Өтінімді тексеру үшін JavaScript қосыңыз.",
+    "home": "Басты бет",
+    "education": "Білім",
+    "skills": "Дағдылар",
+    "hobbies": "Қызығушылықтар",
+    "achievements": "Жетістіктер",
+    "plans": "Жоспарлар",
+    "about_body": "Бағдарламалардың деректерді қалай өңдейтіні және шешім қабылдауға қалай көмектесетіні маған қызық. Жобаларда нақты мысалдарды талдап, шекаралық жағдайларды тексергенді ұнатамын.",
+    "education_body": "Қазақстан-Британ техникалық университетінде «Ақпараттық жүйелер» мамандығында оқимын. Дерекқорлар мен бағдарламалық жасақтама әзірлеуді үйреніп жүрмін.",
+    "achievement_body": "Equipment Desk жобасында бір ереженің JavaScript пен электрондық кестедегі екі нұсқасын салыстырдым. Екеуі де ортақ он сынақтан өтті."
   }
 }

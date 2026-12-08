@@ -15,19 +15,20 @@
 <body>
 <a class="skip" href="#main">Мазмұнға өту</a>
 <header class="shell mast">
-<a class="brand" href="#about"><span class="mark" aria-hidden="true">b.</span> Біржан</a>
-<nav class="sections" aria-label="Негізгі мәзір"><a href="#about">Өзім туралы</a><a href="#personal">Музыка және пікірсайыс</a><a href="#projects">Жобалар</a><a href="#learning">Оқу</a><a href="#contact">Байланыс</a></nav>
+<a class="brand" href="#home"><span class="mark" aria-hidden="true">b.</span> Біржан</a>
+<nav class="sections" aria-label="Негізгі мәзір"><a href="#home">Басты бет</a><a href="#about">Мен туралы</a><a href="#education">Білім</a><a href="#learning">Дағдылар</a><a href="#projects">Жобалар</a><a href="#personal">Қызығушылықтар</a><a href="#achievements">Жетістіктер</a><a href="#plans">Жоспарлар</a><a href="#contact">Байланыс</a></nav>
 <nav class="languages" aria-label="Тіл"><a href="kk/index.html" hreflang="kk" lang="kk" aria-label="Қазақша" aria-current="page">KK</a> <a href="ru/index.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a> <a href="en/index.html" hreflang="en" lang="en" aria-label="English">EN</a></nav>
 </header>
 <main id="main" class="shell" tabindex="-1">
-<section class="hero" id="about" tabindex="-1">
+<section class="hero" id="home" tabindex="-1">
 <div><p class="eyebrow"><i></i>Студент портфолиосы</p><h1>Біржан<span>.</span></h1><p class="intro">Мен ҚБТУ-да ақпараттық жүйелер мамандығында оқимын. Оқу жобаларымда күнделікті сұрақты бағдарламаға түсінікті ережеге қалай айналдыруға болатынын зерттеймін.</p><a class="button" href="#projects">Жобаларды көру <span aria-hidden="true">↘</span></a></div>
 <figure><img src="assets/dombyra.svg" width="600" height="380" alt=""><figcaption>Домбыра · қос ішекті аспап <span aria-hidden="true">♩</span></figcaption></figure>
 </section>
-<section id="personal" class="personal" tabindex="-1">
-<div><p class="eyebrow"><i></i>Музыка және пікірсайыс</p><h2>Оқудан тыс</h2></div>
-<div class="bio"><h3>Сахнада</h3><p>Мен домбыра тартамын. Мектептегі іс-шаралар мен концерттерде өнер көрсеттім.</p><h3>Пікірсайыста</h3><p>Мектепте пікірсайыстарға да қатыстым.</p></div>
-</section>
+<div class="notes">
+<section id="about" tabindex="-1"><h2>Мен туралы</h2><p>Бағдарламалардың деректерді қалай өңдейтіні және шешім қабылдауға қалай көмектесетіні маған қызық. Жобаларда нақты мысалдарды талдап, шекаралық жағдайларды тексергенді ұнатамын.</p></section>
+<section id="education" tabindex="-1"><h2>Білім</h2><p>Қазақстан-Британ техникалық университетінде «Ақпараттық жүйелер» мамандығында оқимын. Дерекқорлар мен бағдарламалық жасақтама әзірлеуді үйреніп жүрмін.</p></section>
+</div>
+<section id="learning" class="work" tabindex="-1"><h2>Дағдылар</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul></section>
 <section id="projects" class="work" tabindex="-1"><p class="eyebrow"><i></i>Оқу жобалары</p><h2>Жобалар</h2>
 <div class="cards">
 <article id="smart-campus" tabindex="-1"><p class="topic">Бос аудиторияны анықтау</p><h3><a href="#smart-campus">Smart Campus</a></h3><p>Екі сабақтың арасында аудитория бос па? Smart Campus сұралған уақытты бұрын брондалған уақытпен салыстырады.</p><dl><dt>Шешім қабылдау ережесі</dt><dd>Уақыт аралықтары қабаттасса, аудитория бос емес. Бір бронь аяқталған сәтте келесісі бастала алады.</dd><dt>Мысал</dt><dd>Бронь сағат 11:00-де аяқталады. Басқа шектеу болмаса, аудитория 11:00 мен 11:30 аралығында бос.</dd></dl></article>
@@ -43,7 +44,14 @@
 <output id="kit-result" for="kit-count desk-status" aria-live="polite" aria-atomic="true" data-invalid="1 мен 4 аралығындағы бүтін санды енгізіңіз." data-accept="Өтінім қабылданды. Тарату орны ашық." data-decline="Өтінім қабылданбады. Тарату орны жабық."></output>
 <noscript><p>Өтінімді тексеру үшін JavaScript қосыңыз.</p></noscript>
 </section></section>
-<div class="notes"><section id="learning" tabindex="-1"><p class="eyebrow"><i></i>Оқып жүрген құралдарым</p><h2>Оқу</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul><h3 class="goal">Келесі оқу мақсатым</h3><p>Python бағдарламасын PostgreSQL дерекқорына қосып, аудиторияны брондау туралы ойдан алынған деректерді сұрау арқылы тексергім келеді.</p></section>
+<section id="personal" class="personal" tabindex="-1">
+<div><h2>Қызығушылықтар</h2></div>
+<div class="bio"><h3>Сахнада</h3><p>Мен домбыра тартамын. Мектептегі іс-шаралар мен концерттерде өнер көрсеттім.</p><h3>Пікірсайыста</h3><p>Мектепте пікірсайыстарға да қатыстым.</p></div>
+</section>
+<div class="notes">
+<section id="achievements" tabindex="-1"><h2>Жетістіктер</h2><p>Equipment Desk жобасында бір ереженің JavaScript пен электрондық кестедегі екі нұсқасын салыстырдым. Екеуі де ортақ он сынақтан өтті.</p></section>
+<section id="plans" tabindex="-1"><h2>Жоспарлар</h2><p>Python бағдарламасын PostgreSQL дерекқорына қосып, аудиторияны брондау туралы ойдан алынған деректерді сұрау арқылы тексергім келеді.</p></section>
+</div><div class="notes">
 <section id="contact" tabindex="-1"><h2>Байланыс</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">GitHub-тағы парақшам <span aria-hidden="true">↗</span></a><p>Өтінім осы бетте тексеріледі. Сайт енгізілген деректерді жібермейді және сақтамайды. Сайтта аналитика жоқ. Сілтеме GitHub-тағы ашық парақшама апарады.</p></section></div>
-</main><footer class="shell"><b>Біржан</b><a href="#about">Жоғарыға ↑</a></footer>
+</main><footer class="shell"><b>Біржан</b><a href="#home">Жоғарыға ↑</a></footer>
 </body></html>

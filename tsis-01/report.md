@@ -49,7 +49,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | ID | Quality | Non-functional requirement (measurable) |
 | --- | --- | --- |
 | NFR-01 | responsiveness | At 360 CSS pixels the page has zero horizontal overflow. |
-| NFR-02 | usability | All five main sections can be reached from named navigation links. |
+| NFR-02 | usability | All nine main sections can be reached from named navigation links. |
 | NFR-03 | accessibility | Every interactive element has a visible focus style and an accessible name. |
 | NFR-04 | privacy and security | No submitted personal fields, analytics scripts, credentials or embedded third-party trackers. |
 | NFR-05 | performance | Initial local HTML and CSS total less than 100 KB per language. |
@@ -139,11 +139,15 @@ Use a direct link to the author’s approved public profile. The site has no con
 ```text
 Landing / index.html
   kk/ · ru/ · en/ — localized portfolio
+    #home — introduction
     #about — profile
+    #education — education
     #personal — dombyra and debate
     #projects — Smart Campus and Equipment Desk
       #kit-checker — interactive example
-    #learning — study stack and goals
+    #learning — skills
+    #achievements — coursework results
+    #plans — goals
     #contact — GitHub and privacy
 ```
 

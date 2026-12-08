@@ -13,19 +13,20 @@ $alternates
 <body>
 <a class="skip" href="#main">$skip</a>
 <header class="shell mast">
-<a class="brand" href="#about"><span class="mark" aria-hidden="true">b.</span> $name</a>
-<nav class="sections" aria-label="$nav"><a href="#about">$about</a><a href="#personal">$personal</a><a href="#projects">$projects</a><a href="#learning">$learning</a><a href="#contact">$contact</a></nav>
+<a class="brand" href="#home"><span class="mark" aria-hidden="true">b.</span> $name</a>
+<nav class="sections" aria-label="$nav"><a href="#home">$home</a><a href="#about">$about</a><a href="#education">$education</a><a href="#learning">$skills</a><a href="#projects">$projects</a><a href="#personal">$hobbies</a><a href="#achievements">$achievements</a><a href="#plans">$plans</a><a href="#contact">$contact</a></nav>
 <nav class="languages" aria-label="$languages">$switcher</nav>
 </header>
 <main id="main" class="shell" tabindex="-1">
-<section class="hero" id="about" tabindex="-1">
+<section class="hero" id="home" tabindex="-1">
 <div><p class="eyebrow"><i></i>$kicker</p><h1>$name<span>.</span></h1><p class="intro">$intro</p><a class="button" href="#projects">$cta <span aria-hidden="true">↘</span></a></div>
 <figure><img src="${base}assets/dombyra.svg" width="600" height="380" alt=""><figcaption>$figure <span aria-hidden="true">♩</span></figcaption></figure>
 </section>
-<section id="personal" class="personal" tabindex="-1">
-<div><p class="eyebrow"><i></i>$personal</p><h2>$personal_title</h2></div>
-<div class="bio"><h3>$music</h3><p>$music_body</p><h3>$debate</h3><p>$debate_body</p></div>
-</section>
+<div class="notes">
+<section id="about" tabindex="-1"><h2>$about</h2><p>$about_body</p></section>
+<section id="education" tabindex="-1"><h2>$education</h2><p>$education_body</p></section>
+</div>
+<section id="learning" class="work" tabindex="-1"><h2>$skills</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul></section>
 <section id="projects" class="work" tabindex="-1"><p class="eyebrow"><i></i>$work</p><h2>$projects</h2>
 <div class="cards">
 <article id="smart-campus" tabindex="-1"><p class="topic">$room</p><h3><a href="#smart-campus">Smart Campus</a></h3><p>$room_text</p><dl><dt>$rule</dt><dd>$room_rule</dd><dt>$example</dt><dd>$room_example</dd></dl></article>
@@ -41,7 +42,14 @@ $alternates
 <output id="kit-result" for="kit-count desk-status" aria-live="polite" aria-atomic="true" data-invalid="$invalid" data-accept="$accept" data-decline="$decline"></output>
 <noscript><p>$nojs</p></noscript>
 </section></section>
-<div class="notes"><section id="learning" tabindex="-1"><p class="eyebrow"><i></i>$study</p><h2>$learning</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul><h3 class="goal">$goal</h3><p>$study_body</p></section>
+<section id="personal" class="personal" tabindex="-1">
+<div><h2>$hobbies</h2></div>
+<div class="bio"><h3>$music</h3><p>$music_body</p><h3>$debate</h3><p>$debate_body</p></div>
+</section>
+<div class="notes">
+<section id="achievements" tabindex="-1"><h2>$achievements</h2><p>$achievement_body</p></section>
+<section id="plans" tabindex="-1"><h2>$plans</h2><p>$study_body</p></section>
+</div><div class="notes">
 <section id="contact" tabindex="-1"><h2>$contact</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">$connect <span aria-hidden="true">↗</span></a><p>$privacy</p></section></div>
-</main><footer class="shell"><b>$name</b><a href="#about">$top ↑</a></footer>
+</main><footer class="shell"><b>$name</b><a href="#home">$top ↑</a></footer>
 </body></html>

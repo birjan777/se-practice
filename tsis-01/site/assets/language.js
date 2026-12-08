@@ -8,7 +8,7 @@ function setLanguageTargets(id) {
 
 function fromAddress() {
   const target = regions.find(region => "#" + region.id === location.hash);
-  setLanguageTargets(target ? target.id : "about");
+  setLanguageTargets(target ? target.id : "home");
 }
 
 function fromViewport() {
