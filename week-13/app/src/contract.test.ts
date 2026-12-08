@@ -27,3 +27,10 @@ test.each([
 ])('%s + %s', (start,duration,code) => {
   expect(check(start,duration,false,'09:00').reasonCode).toBe(code);
 });
+
+test('C3: 121 minutes is too_long and gives the limit and next step', () => {
+  const result = check('11:30', '121', false, '09:00');
+  expect(result.reasonCode).toBe('too_long');
+  expect(result.message).toContain('121 minutes');
+  expect(result.message).toContain('Choose 120 minutes or less');
+});
