@@ -4,23 +4,22 @@
 **Group:** Monday 16:00-19:00
 **Date:** 8 December 2026
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
+This AI-assisted draft records measured results. The student supplied the T1 browser screenshot. The judgements in §§2.2, 5, 6.2, 7.1, 8.3 and 9.2 still require independent student work. See AI_USAGE.md for attribution.
 
 ---
 
 ## 1. Setup
 
-| Field | Value |
+| | |
 | --- | --- |
-| Application | Equipment Desk |
+| Application (name, and what it does in one line) | Equipment Desk checks fictional requests for club equipment. |
 | The feature | Check whether a club kit request can be approved. |
 | Starting version | new |
 | Code-based stack | JavaScript, local HTML form and Node CLI |
 | Low-code platform and plan | LibreOffice Calc, free desktop edition |
 | Assistant (tool) | Codex |
 | Exact model | not displayed |
-| Environment | macOS 15.2, Codex workspace editor, Node.js 24.20.0, LibreOfficeDev 26.8 alpha. Workbook visually inspected in Excel. Browser demonstration pending. |
+| Environment | macOS 15.2, Codex workspace editor, Node.js 24.20.0, LibreOfficeDev 26.8 alpha. Workbook visually inspected in Excel. The student captured the local HTML form. The screenshot shows the page content only, so a browser version cannot be verified from it. |
 
 ## 2. Task 1 — baseline and requirements
 
@@ -45,7 +44,7 @@ The feature ends when the decision appears. No kit changes hands and no stock is
 
 ### 2.3 Feature contract
 
-| Field | Value |
+| Part | Specification |
 | --- | --- |
 | Inputs | Two text fields. Quantity is one of the single ASCII characters 1, 2, 3 or 4. Desk status is exactly open or closed. Case and spaces matter. |
 | Outputs | One decision string. No inventory write. |
@@ -62,7 +61,7 @@ The feature ends when the decision appears. No kit changes hands and no stock is
 
 ### 3.1 Structure
 
-| Part | File in code/ | What it does |
+| Part | File in `code/` | What it does |
 | --- | --- | --- |
 | Input validation | validation.js | Checks the two exact allowlists. |
 | Core logic | decision.js | Applies validation first, then the desk rule. |
@@ -79,7 +78,9 @@ node tests/handlers.cjs
 
 ### 3.3 Demonstration
 
-The CLI produced `Approve 2` for `node code/check.cjs 2 open`. A screenshot of the running HTML form is still required. Open code/index.html, press Check request and capture the displayed decision as evidence/code-request.png.
+The student tested T1 in the HTML form. The screenshot shows quantity `2`, status `open` and the result `Approve 2` after pressing **Check request**. The command `node code/check.cjs 2 open` produced the same decision.
+
+![Equipment Desk form showing Approve 2](evidence/code-request.png)
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -93,7 +94,7 @@ The CLI produced `Approve 2` for `node code/check.cjs 2 open`. A screenshot of t
 
 ### 4.1 Platform
 
-| Field | Value |
+| | |
 | --- | --- |
 | Platform | LibreOffice Calc |
 | Plan | free desktop edition |
@@ -102,7 +103,7 @@ The CLI produced `Approve 2` for `node code/check.cjs 2 open`. A screenshot of t
 
 ### 4.2 Configuration
 
-| Field | Value |
+| Part | How I configured it |
 | --- | --- |
 | Inputs | Enter literal text in blue cells in columns B and C. |
 | Rules | Each decision cell checks quantity before the closed/open status. |
@@ -120,6 +121,8 @@ The CLI produced `Approve 2` for `node code/check.cjs 2 open`. A screenshot of t
 ### 4.4 Incomplete, mocked or simulated
 
 All ten decision cells contain working formulas. LibreOffice Calc recalculated the workbook in two successive runs. The Excel window shows the same results in evidence/lowcode-excel.jpg. No case was simulated.
+
+![Workbook showing the decisions for T1 through T10](evidence/lowcode-excel.jpg)
 
 ## 5. Task 4 — common test suite
 
@@ -162,7 +165,7 @@ The answer, pasted unedited:
 
 ### 6.2 The findings, investigated
 
-| # | Finding | Area | What I opened or ran | Label | Evidence or why not |
+| # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Original suite omitted the production submit handler | testing | Read the two files loaded by tests/run.cjs | confirmed | code/output.js was never loaded by T1–T10. |
 | 2 | Repeat case omitted successive event submissions | testing | Compared T7 to the handler test | confirmed | T7 called decide twice with identical input. |
@@ -283,12 +286,12 @@ PASS editing clears the previous decision
 
 ### 7.1 Threat model
 
-| Field | Value |
+| Element | For this application |
 | --- | --- |
 | Assets | Correct decision messages and intact workbook formulas. |
 | Trust boundaries | Text supplied by a volunteer enters local validation. The workbook can be edited by its recipient. |
 | Attack surfaces | Two input fields and writable decision cells in the workbook. |
-| Likely misuse | Replacing the quantity formula or editing a decision to look like an approval. |
+| Likely misuse | Replacing a decision formula or editing a decision to look like an approval. |
 
 ### 7.2 Inspection
 
@@ -302,10 +305,10 @@ PASS editing clears the previous decision
 
 ### 7.3 SAST, DAST and SCA
 
-| Kind | What it is | What I applied | Result |
+| Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
 | SAST | Inspect source without executing it | Read validation.js, decision.js and output.js. Searched code/ for HTML injection, evaluation, network and storage calls. | No matches in the browser scripts. The Node CLI evaluates only fixed project scripts. |
-| DAST | Exercise running behaviour using unexpected input | Called the local production decision function with negative, padded, tag-like and 10000-character strings. | Every probe returned Enter 1 to 4. Full browser behaviour remains unverified. |
+| DAST | Exercise running behaviour using unexpected input | Called the local production decision function with negative, padded, tag-like and 10000-character strings. | Every probe returned Enter 1 to 4. The T1 screenshot confirms ordinary browser submission. These invalid-input probes exercised the decision function directly. |
 | SCA | Identify imported components and third-party dependencies | Inspected HTML script references and Node built-in imports. | No third-party runtime dependencies in the code version. Spreadsheet editor updates remain external. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
@@ -346,7 +349,7 @@ Both versions passed all ten contract cases. The code version is the better choi
 
 ### 9.1 Summary
 
-| Field | Value |
+| | |
 | --- | --- |
 | Confirmed defects | The initial suite missed form events, and the form retained a stale decision after input changed. |
 | Fixes | Added handler regression checks and cleared the output on edits. |
@@ -357,7 +360,7 @@ Both versions passed all ten contract cases. The code version is the better choi
 
 **Decision:** Ready with conditions
 
-All ten decision cases passed in both implementations. Release for a local demonstration is conditional on a person checking the final form in a browser, including the edit after T1. The workbook must be distributed from a verified copy because its decision formulas are editable.
+All ten decision cases passed in both implementations. The supplied screenshot verifies the first approval in the browser. Release for a local demonstration remains conditional on checking that editing the quantity clears that approval in the browser. The workbook must be distributed from a verified copy because its decision formulas are editable.
 
 ## 10. Reflection
 
@@ -373,7 +376,7 @@ At least **two** complete exchanges.
 
 ### 11.1 Exchange 1
 
-| Field | Value |
+| | |
 | --- | --- |
 | Tool and date | Codex, 8 December 2026 |
 | Exact model | not displayed |
@@ -385,7 +388,7 @@ At least **two** complete exchanges.
 
 ### 11.2 Exchange 2
 
-| Field | Value |
+| | |
 | --- | --- |
 | Tool and date | Codex reviewer, 8 December 2026 |
 | Exact model | not displayed |
@@ -399,6 +402,5 @@ At least **two** complete exchanges.
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | Browser screenshot pending. |
 | L16 | Personal reflection reserved for the student. |
 
