@@ -26,3 +26,7 @@ form.elements.status.value = "closed";
 submit();
 assert.equal(result.textContent, "Desk closed");
 console.log("PASS successive submissions replace the decision and prevent navigation");
+form.elements.quantity.value = "3";
+handlers.get("input")?.();
+assert.equal(result.textContent, "", "An edited request must clear the previous decision");
+console.log("PASS editing clears the previous decision");
