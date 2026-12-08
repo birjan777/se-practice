@@ -91,3 +91,6 @@ footer { justify-content: space-between; padding-block: 1.4rem; font-size: .88re
 .checker output { display: block; font-weight: bold; margin-top: .8rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 640px) { .personal { grid-template-columns: 1fr; } }
+
+.portrait { width: min(100%, 22rem); justify-self: center; overflow: hidden; }
+.portrait img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
