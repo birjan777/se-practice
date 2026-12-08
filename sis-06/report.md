@@ -143,14 +143,16 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | 2, open | Approve 2 | pending | NOT RUN | pending | NOT RUN |
+| T2 | boundary | 1, open | Approve 1 | pending | NOT RUN | pending | NOT RUN |
+| T3 | boundary | 4, open | Approve 4 | pending | NOT RUN | pending | NOT RUN |
+| T4 | invalid | 0, open | Enter 1 to 4 | pending | NOT RUN | pending | NOT RUN |
+| T5 | invalid | 5, open | Enter 1 to 4 | pending | NOT RUN | pending | NOT RUN |
+| T6 | invalid | 2.5, open | Enter 1 to 4 | pending | NOT RUN | pending | NOT RUN |
+| T7 | repeated | 2, open | Approve 2 | pending | NOT RUN | pending | NOT RUN |
+| T8 | error | 3, closed | Desk closed | pending | NOT RUN | pending | NOT RUN |
+| T9 | invalid | (empty), closed | Enter 1 to 4 | pending | NOT RUN | pending | NOT RUN |
+| T10 | invalid | 2, unknown | Check desk status | pending | NOT RUN | pending | NOT RUN |
 
 ---
 
