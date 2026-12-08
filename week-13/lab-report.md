@@ -81,21 +81,21 @@ T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900
 
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
-| GitHub number | | |
+| GitHub number | #17 | #18 |
 | Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
 | Current behaviour | The message names the limit but omits the entered duration. | The existing C3-equivalent test only checks the code and that some text exists. |
 | Expected behaviour | Show the entered duration, maximum and next step. Keep too_long. | Fail if C3 loses its reason code, entered duration, limit or corrective instruction. |
 | Acceptance criteria | AC2 duration is > 0 and <= 120 minutes. AC6 invalid inputs show understandable feedback. | C3 returns too_long and explains 121 and 120. C2 remains available. |
-| Owner (assignee) | Intended: birjan777 | Intended: birjan777 |
-| Labels | Proposed: enhancement | Proposed: enhancement |
-| Status (board column or open / closed) | Local draft | Local draft |
-| Linked to | | |
+| Owner (assignee) | birjan777 | birjan777 |
+| Labels | enhancement | enhancement |
+| Status (board column or open / closed) | Open | Open |
+| Linked to | #18 (referenced from the test issue) | Related to #17 |
 
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
 
-Both issues are drafted above. GitHub IDs and the issue-list screenshot are pending.
+The screenshot in evidence/issues.jpg shows the two open issues in the repository issue list.
 
 ---
 
@@ -114,15 +114,15 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| f73adae | Show the entered duration and the 120-minute limit | Pending issue ID |
-| 0c22fd0 | Pin the C3 reason code and corrective message | Pending issue ID |
+| 7b07801 | Show the entered duration and the 120-minute limit (#17) | #17 |
+| 51b0d3b | Pin the C3 reason code and corrective message (#18) | #18 |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| src/contract.ts | Include the parsed duration in the corrective message. | Message issue draft |
-| src/contract.test.ts | Assert the reason code, entered value and corrective instruction. | Regression issue draft |
+| src/contract.ts | Include the parsed duration in the corrective message. | #17 |
+| src/contract.test.ts | Assert the reason code, entered value and corrective instruction. | #18 |
 
 ### 4.4 The message, before and after
 
@@ -200,14 +200,14 @@ Browser screenshots are pending. Both real runs above used the same input.
 | Pull request URL | |
 | Base ← compare | week-13 ← fix/duration-feedback |
 | Title | Explain the 120-minute limit for long booking requests |
-| Issues linked | |
+| Issues linked | #17 and #18 (PR pending) |
 
 The description as it stands on GitHub, pasted:
 
 ```text
 Local PR draft
 ## Problem
-The old message omitted the entered duration. Link both GitHub issues here when created.
+The old message omitted the entered duration. Related to #17 and #18.
 ## Changed files
 src/contract.ts updates the displayed message. src/contract.test.ts pins C3.
 ## Test evidence
@@ -284,7 +284,7 @@ tests · low · src/contract.test.ts:34 — The new case covers 121. A constant 
 | performance | The template formats the duration when the message map is constructed, even for an available request. The change adds one short string operation per check. | src/contract.ts:29 | low | Pending student check |  |
 | tests | The new case covers 121. A constant “121 minutes” would satisfy it even for an implementation that misreports 122. | src/contract.test.ts:34 | low | Pending student check |  |
 
-**Technical evidence collected by Codex on the fix branch (0c22fd0).** The independent student classifications above are pending.
+**Technical evidence collected by Codex on the fix branch (51b0d3b).** The independent student classifications above are pending.
 
 - Security. Input `<b>121</b>` returned `invalid_time` and the existing validation message. Input `122` returned `too_long` and displayed 122. The conversion is in `src/contract.ts` line 20. The UI displays the result in a React text node in `src/App.tsx` line 28.
 - Performance. In a disposable copy, a console probe inside the duration interpolation printed `formatting 60` for a valid 60-minute request. The result was `available`. This verifies when the string is constructed. No timing benchmark was performed.
@@ -313,7 +313,7 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 
 | | |
 | --- | --- |
-| Goal (the issue) | Cover the 121-minute validation feedback in the regression-test issue. |
+| Goal (the issue) | Cover the 121-minute validation feedback in regression-test issue #18. |
 | Allowed files | Edit week-13/app/src/contract.test.ts only. Read app/src/contract.ts and app/src/booking.ts. |
 | Allowed commands | git status, git diff, git log, local file reads, npx --no-install vitest run src/contract.test.ts, npx --no-install vitest run. |
 | Runtime limit | 15 minutes |
@@ -329,7 +329,7 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | no | Issue and PR text are local drafts. |
+| Issue is clear and linked to the PR | no | Issues #17 and #18 are open. The PR is pending. |
 | Diff is focused; no secrets or unrelated changes | yes | The diff contains only the duration message and its test. All inputs are fictional. |
 | Required tests pass and evidence is visible | yes | Section 5 records C1–C7 and full Vitest output. |
 | Reviewer questions are answered | no | No classmate review has been received. |
@@ -340,7 +340,7 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 | | |
 | --- | --- |
 | Merge commit (if merged) | |
-| Blocker and next step (if NO MERGE) | Publish the issues and PR, then obtain and answer the classmate review. |
+| Blocker and next step (if NO MERGE) | Publish the branches and PR, then obtain and answer the classmate review. |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
@@ -369,9 +369,9 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 
 | | |
 | --- | --- |
-| Issue IDs | |
+| Issue IDs | #17, #18 |
 | Branch | fix/duration-feedback |
-| Commit IDs | f73adae, 0c22fd0 |
+| Commit IDs | 7b07801, 51b0d3b |
 | Pull request | |
 | Reviewer | ainiddin (designated; review pending) |
 | Test result | C1–C7 PASS. Feature suite 45/45. |
@@ -384,15 +384,13 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | A1 | The new test is on the separate fix branch until human approval. |
-| E1 | The GitHub issue-list screenshot is pending. |
 | E2 | The browser could not capture the local UI. Capture both versions at 11:30 + 121 before submission. |
 | E3 | The review thread has not been created. |
-| L3 | The issue drafts have no GitHub IDs or links. |
 | L6 | The feature PR has not been published. |
 | L7 | Incoming peer review is pending. |
 | L8 | Outgoing peer review is pending. |
 | L9 | The three findings await independent student classification. |
-| L12 | Issue and pull request links are pending. |
+| L12 | The pull request link is pending. |
 | L13 | The student writes the reflection after review. |
 
 ---

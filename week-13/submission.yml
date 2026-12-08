@@ -27,7 +27,7 @@ project:
   language: ts
 
 workflow:
-  issues: []
+  issues: [17, 18]
   pull_request:        # 6       the number of your fix/duration-feedback -> week-13 PR, as in section 6
   reviewer: ainiddin
   reviewed_pr:         # the URL of the classmate's PR you reviewed, as in 7.2
