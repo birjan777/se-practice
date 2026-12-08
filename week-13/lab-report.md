@@ -189,7 +189,7 @@ T8 unchanged [{"id":"B1","start":600,"end":660},{"id":"B2","start":840,"end":900
 
 <!-- What evidence/before.png and evidence/after.png show. Write below this line -->
 
-Browser screenshots are pending. Both real runs above used the same input.
+evidence/before.jpg and evidence/after.jpg show Room A-101 at 11:30 for 121 minutes, with the clock at 09:00. Only the corrected message includes the entered value; both pages display too_long.
 
 ---
 
@@ -384,7 +384,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | A1 | The new test is on the separate fix branch until human approval. |
-| E2 | The browser could not capture the local UI. Capture both versions at 11:30 + 121 before submission. |
 | E3 | The review thread has not been created. |
 | L6 | The feature PR has not been published. |
 | L7 | Incoming peer review is pending. |
