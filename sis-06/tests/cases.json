@@ -1,0 +1,12 @@
+[
+ ["T1","normal","2","open","Approve 2"],
+ ["T2","boundary","1","open","Approve 1"],
+ ["T3","boundary","4","open","Approve 4"],
+ ["T4","invalid","0","open","Enter 1 to 4"],
+ ["T5","invalid","5","open","Enter 1 to 4"],
+ ["T6","invalid","2.5","open","Enter 1 to 4"],
+ ["T7","repeated","2","open","Approve 2"],
+ ["T8","error","3","closed","Desk closed"],
+ ["T9","invalid","","closed","Enter 1 to 4"],
+ ["T10","invalid","2","unknown","Check desk status"]
+]

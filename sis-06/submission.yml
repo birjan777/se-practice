@@ -1,0 +1,44 @@
+schema: 1
+assignment: sis-06
+student:
+  name: Khalenov Birzhan
+  student_id: 25B030042
+  group: Monday 16:00-19:00
+  github: birjan777
+assistant:
+  tool: Gemini
+  model: not displayed
+app:
+  name: Equipment Desk
+  language: javascript
+  lowcode_platform: LibreOffice Calc
+  starting_version: new
+counts:
+  test_cases: 10
+  code_pass: 10
+  lowcode_pass: 10
+  findings: 5
+  findings_confirmed: 4
+  fixes: 2
+  exchanges: 2
+decision:
+  selected: code-based
+  release: ready-with-conditions
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: e77a4d2
+  known_fails: []
+review_findings:
+  - "Finding 1: the original suite skipped code/output.js; the handler test now exercises submission."
+  - "Finding 3: editing left a stale decision in code/output.js; the regression passes after clearing it."
+  - "T7 repeats decision logic; the handler suite separately checks two successive submissions."
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
