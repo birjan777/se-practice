@@ -11,7 +11,7 @@ python3 source/build.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/. Shared styles, the original square photo supplied by Birzhan, local kit checker and language navigation script live in `assets/`. Each language page works without JavaScript. The script adds the current section fragment to language links.
+Open http://127.0.0.1:8000/. Shared styles, the square photo supplied by Birzhan and language navigation script live in `assets/`. Each language page works without JavaScript. The script adds the current section fragment to language links.
 
 ## Deployment
 

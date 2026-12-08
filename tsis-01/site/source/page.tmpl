@@ -8,48 +8,68 @@
 $alternates
 <link rel="stylesheet" href="${base}assets/style.css">
 <script defer src="${base}assets/language.js"></script>
-<script defer src="${base}assets/checker.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">$skip</a>
 <header class="shell mast">
 <a class="brand" href="#home"><span class="mark" aria-hidden="true">b.</span> $name</a>
-<nav class="sections" aria-label="$nav"><a href="#home">$home</a><a href="#about">$about</a><a href="#education">$education</a><a href="#learning">$skills</a><a href="#projects">$projects</a><a href="#personal">$hobbies</a><a href="#achievements">$achievements</a><a href="#plans">$plans</a><a href="#contact">$contact</a></nav>
+<nav class="sections" aria-label="$nav"><a href="#home">$home</a><a href="#education">$education</a><a href="#projects">$projects</a><a href="#skills">$skills</a><a href="#personal">$interests_achievements</a><a href="#plans">$plans</a><a href="#contact">$contact</a></nav>
 <nav class="languages" aria-label="$languages">$switcher</nav>
 </header>
 <main id="main" class="shell" tabindex="-1">
 <section class="hero" id="home" tabindex="-1">
-<div><p class="eyebrow"><i></i>$kicker</p><h1>$name<span>.</span></h1><p class="intro">$intro</p><a class="button" href="#projects">$cta <span aria-hidden="true">↘</span></a></div>
+<div><p class="eyebrow"><i></i>$kicker</p><h1>$name<span>.</span></h1><p class="intro">$intro</p></div>
 <figure class="portrait"><img src="${base}assets/birzhan.webp" width="1080" height="1080" alt="$figure"></figure>
 </section>
-<div class="notes">
-<section id="about" tabindex="-1"><h2>$about</h2><p>$about_body</p></section>
-<section id="education" tabindex="-1"><h2>$education</h2><p>$education_body</p></section>
-</div>
-<section id="learning" class="work" tabindex="-1"><h2>$skills</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul></section>
-<section id="projects" class="work" tabindex="-1"><p class="eyebrow"><i></i>$work</p><h2>$projects</h2>
+<section id="education" class="work" tabindex="-1">
+<h2>$education</h2>
 <div class="cards">
-<article id="smart-campus" tabindex="-1"><p class="topic">$room</p><h3><a href="#smart-campus">Smart Campus</a></h3><p>$room_text</p><dl><dt>$rule</dt><dd>$room_rule</dd><dt>$example</dt><dd>$room_example</dd></dl></article>
-<article id="equipment-desk" tabindex="-1"><p class="topic">$desk</p><h3><a href="#equipment-desk">Equipment Desk</a></h3><p>$desk_text</p><dl><dt>$rule</dt><dd>$desk_rule</dd><dt>$example</dt><dd>$desk_example</dd></dl><a class="try" href="#kit-checker">$try_it ↓</a></article>
+<article><h3>$university_heading</h3><p><strong>$degree</strong></p><p>$education_body</p></article>
+<article><p class="eyebrow">$school_heading</p><h3>125 High School</h3><p><strong>$school_details</strong></p></article>
+<section id="spoken-languages"><h3>$spoken_heading</h3>
+<ul class="spoken-languages"><li><strong>$spoken_kazakh</strong><span>$spoken_kazakh_level</span></li><li><strong>$spoken_russian</strong><span>$spoken_russian_level</span></li><li><strong>$spoken_english</strong><span>$spoken_english_level</span></li></ul>
+</section>
+<article id="courses"><h3>$courses_heading</h3>
+<ul class="courses">
+<li><strong>$course_cpp</strong><p>$topics_cpp</p></li>
+<li><strong>$course_python</strong><p>$topics_python</p></li>
+<li><strong>$course_discrete</strong><p>$topics_discrete</p></li>
+<li><strong>$course_algebra</strong><p>$topics_algebra</p></li>
+<li><strong>$course_calculus</strong><p>$topics_calculus</p></li>
+<li><strong>$course_java</strong><p>$topics_java</p></li>
+<li><strong>$course_algorithms</strong><p>$topics_algorithms</p></li>
+<li><strong>$course_networks</strong><p>$topics_networks</p></li>
+</ul></article>
 </div>
-<section id="kit-checker" class="checker" tabindex="-1">
-<h3>$try_it</h3>
-<fieldset hidden data-checker><legend class="sr-only">$try_it</legend>
-<label for="kit-count">$quantity<input id="kit-count" type="text" inputmode="numeric" pattern="[1-4]" required value="1" aria-describedby="kit-result"></label>
-<label for="desk-status">$status<select id="desk-status"><option value="open">$open</option><option value="closed">$closed</option></select></label>
-<button type="button" id="check-request">$check</button>
-</fieldset>
-<output id="kit-result" for="kit-count desk-status" aria-live="polite" aria-atomic="true" data-invalid="$invalid" data-accept="$accept" data-decline="$decline"></output>
-<noscript><p>$nojs</p></noscript>
-</section></section>
-<section id="personal" class="personal" tabindex="-1">
-<div><h2>$hobbies</h2></div>
-<div class="bio"><h3>$music</h3><p>$music_body</p><h3>$debate</h3><p>$debate_body</p></div>
+</section>
+<section id="projects" class="work" tabindex="-1"><h2>$projects</h2>
+<div class="cards project-cards">
+<article id="project-oop" class="tagged-project"><h3>$project_oop</h3><p>$project_oop_body</p><ul class="stack"><li>Java</li><li>OOP</li></ul></article>
+<article id="project-snake" class="tagged-project"><h3>$project_snake</h3><p>$project_snake_body</p><ul class="stack"><li>Python</li><li>Pygame</li></ul></article>
+<article id="project-cyber" class="tagged-project"><h3>$project_cyber</h3><p>$project_cyber_body</p><ul class="stack"><li>Cisco</li></ul></article>
+<article id="project-campus"><h3>$project_campus</h3><p>$project_campus_body</p></article>
+<article id="project-database" class="tagged-project"><h3>$project_database</h3><p>$project_database_body</p><ul class="stack"><li>Python</li><li>PostgreSQL</li></ul></article>
+<article id="project-ads" class="tagged-project"><h3>$project_ads</h3><p>$project_ads_body</p><ul class="stack"><li>C++</li><li>Algorithms</li></ul></article>
+</div></section>
+<section id="skills" class="work" tabindex="-1"><h2>$skills</h2>
+<ul class="stack"><li>C++</li><li>Python</li><li>Java</li><li>SQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Angular</li><li>Django</li><li>PostgreSQL</li><li>Git</li><li>$networking_basics</li></ul></section>
+<section id="personal" class="work" tabindex="-1">
+<h2>$interests_achievements</h2>
+<div class="cards project-cards">
+<article><h3>$debate</h3><p>$debate_body</p></article>
+<article><h3>$music</h3><p>$music_body</p></article>
+<article><h3>$olympiads</h3><p>$olympiads_body</p></article>
+<article><h3>$listening</h3><p>$listening_body</p></article>
+</div>
+</section>
+<section id="plans" class="work" tabindex="-1">
+<h2>$plans</h2>
+<div class="cards project-cards">
+<article><h3>$internship_heading</h3><p>$internship_body</p></article>
+<article><h3>$career_heading</h3><p>$career_body</p></article>
+</div>
 </section>
 <div class="notes">
-<section id="achievements" tabindex="-1"><h2>$achievements</h2><p>$achievement_body</p></section>
-<section id="plans" tabindex="-1"><h2>$plans</h2><p>$study_body</p></section>
-</div><div class="notes">
-<section id="contact" tabindex="-1"><h2>$contact</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">$connect <span aria-hidden="true">↗</span></a><p>$privacy</p></section></div>
+<section id="contact" tabindex="-1"><h2>$contact</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">$connect <span aria-hidden="true">↗</span></a><p><a class="contact" href="https://t.me/birrzhann" rel="noreferrer">Telegram · @birrzhann <span aria-hidden="true">↗</span></a></p></section></div>
 </main><footer class="shell"><b>$name</b><a href="#home">$top ↑</a></footer>
 </body></html>
