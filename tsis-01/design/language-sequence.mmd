@@ -1,0 +1,8 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as Current page
+    participant Host as Static host
+    Visitor->>Page: Select a language
+    Page->>Host: Request translated page
+    Host-->>Visitor: Return HTML with matching section IDs
+    Note over Visitor: Browser resolves the fragment locally

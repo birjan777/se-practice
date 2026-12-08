@@ -139,50 +139,42 @@ Use a direct link to the author’s approved public profile. The site has no con
 
 ### 4.1 Sitemap and wireframes
 
-```text
-(paste here)
-```
+Landing → About (#about), Projects (#projects), Learning (#learning), Contact (#contact). Each translated page exposes the same anchors.
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | wireframe-desktop.svg |
+| Mobile | wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | language-sequence.mmd |
+| Structure | component | portfolio-components.puml |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Profile, project examples, learning notes and contact are static sections of each localized page. |
+| Navigation | Semantic fragment links keep all sections directly addressable. |
+| Language switching | Static locale pages share anchor IDs. A small script carries the selected section into translated links. |
+| Storage | Only static files. No database, user accounts or tracking storage. |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Build separate localized HTML files | Render all content with JavaScript | Initial content is readable offline or with scripts disabled. A build step keeps pages consistent. |
+| 2 | Link to a public profile | Process contact messages on the host | Avoid handling visitor records. Contact takes place on another service. |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
-
----
+| System font stack | Body and headings | Uses fonts already installed on the device. No font files redistributed. |
+| Original visual composition and layout | Project and introductory sections | Created for this project; no downloaded template or stock photographs. |
 
 ## 5. Task 4 — vibe-coded implementation
 
