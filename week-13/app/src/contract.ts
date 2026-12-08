@@ -26,7 +26,7 @@ export function check(start: string, durationMinutes: string, roomBlocked: boole
   const messages = {
     invalid_time: 'Enter both times and a positive whole number of minutes. Finish by midnight.',
     past_time: 'Choose a start later than the current time.',
-    too_long: 'Shorten the request to 120 minutes or less.',
+    too_long: `You entered ${duration} minutes. Choose 120 minutes or less.`,
     room_blocked: 'Room A-101 is blocked. Choose another room.',
     overlap: 'Your request overlaps a listed booking. Try a different interval.',
     available: 'Room A-101 is free from ' + start + ' to ' + clock(end) + '.',
