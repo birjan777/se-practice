@@ -1,0 +1,18 @@
+* {box-sizing:border-box}
+body:has(.campus) {margin:0;background:#edf2f7;color:#172e49;font:16px/1.45 system-ui}
+.campus {max-width:890px;margin:auto;padding:clamp(16px,5vw,56px)}
+.campus header {color:#205cc1;font-size:13px;font-weight:750;letter-spacing:.08em;border-bottom:1px solid #becde0;padding-bottom:14px}
+.campus header span {float:right;letter-spacing:0;color:#475d78}
+.campus h1 {font-size:clamp(30px,5vw,46px);margin:20px 0 0}
+.campus p {margin:4px 0 18px}
+.panels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.campus section {background:white;border-radius:16px;padding:22px}
+.campus h2 {margin:0 0 10px;font-size:21px}
+.campus label {display:block;margin:12px 0 0;font-size:14px;font-weight:600}
+.campus input:not([type=checkbox]) {display:block;width:100%;min-width:0;border:1px solid #91a7c0;border-radius:8px;padding:9px;font:inherit;font-size:16px;color:inherit}
+.campus input[type=checkbox] {width:18px;height:18px;vertical-align:middle}
+.campus .free,.campus .busy {background:#086352;color:white;margin-bottom:16px}
+.campus .busy {background:#8b4026}
+.campus code {color:white;background:#0003;padding:4px 9px;border-radius:5px}
+.slot {display:flex;justify-content:space-between;border-top:1px solid #dce5ef;padding:9px 0;font-variant-numeric:tabular-nums}
+.campus select {font:inherit;color:inherit;background:transparent;border:none;max-width:100%;padding:0}
