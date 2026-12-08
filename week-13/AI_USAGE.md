@@ -29,7 +29,7 @@ including anything an AI tool produced.
 **Anything I accepted from the AI without fully understanding it:**
 <!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
 
-Codex also prepared the issue and PR drafts, report, and declaration.
+Codex also prepared the issue and PR drafts, report, and declaration, and ran the technical probes reported in §8.2 in a disposable copy.
 
 Signed: pending student review
 Date:

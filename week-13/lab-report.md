@@ -284,6 +284,12 @@ tests · low · src/contract.test.ts:34 — The new case covers 121. A constant 
 | performance | The template formats the duration when the message map is constructed, even for an available request. The change adds one short string operation per check. | src/contract.ts:29 | low | Pending student check |  |
 | tests | The new case covers 121. A constant “121 minutes” would satisfy it even for an implementation that misreports 122. | src/contract.test.ts:34 | low | Pending student check |  |
 
+**Technical evidence collected by Codex on the fix branch (0c22fd0).** The independent student classifications above are pending.
+
+- Security. Input `<b>121</b>` returned `invalid_time` and the existing validation message. Input `122` returned `too_long` and displayed 122. The conversion is in `src/contract.ts` line 20. The UI displays the result in a React text node in `src/App.tsx` line 28.
+- Performance. In a disposable copy, a console probe inside the duration interpolation printed `formatting 60` for a valid 60-minute request. The result was `available`. This verifies when the string is constructed. No timing benchmark was performed.
+- Tests. In the same disposable copy, replacing the interpolated number with a literal 121 still gave 45/45 passing tests. A separate 122-minute request then displayed “You entered 121 minutes.” The original feature branch displayed 122 correctly.
+
 ---
 
 ## 9. Tasks 8–9 — the background-agent task, the merge, the evidence
