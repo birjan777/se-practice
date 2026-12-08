@@ -86,18 +86,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.5 Checkpoints
 
-The commit you pushed for each checkpoint, and what changed since the previous one. *Questions asked*
-is optional: a question you asked me, and the answer, if any.
-
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
-
----
+| CP1 Requirements | 2026-12-08 | fa66d68 | Which personal details can be public? | Created baseline, inventory and two iterations. Pushed to GitHub. |
+| CP2 Design | 2026-12-08 | c0ba0ca | How can three locales share navigation? | Drew desktop/mobile wireframes and sequence/component diagrams. |
+| CP3 Prototype | 2026-12-08 | 0f19132 | What did the first generator produce? | Preserved unchanged first usable output. |
+| CP4 Quality | 2026-12-08 | f5c5f2f | How do the real project and personal activities differ from the prototype? | Rebuilt all locales; verified form, navigation and mobile layout. External user test pending. |
+| CP5 Launch | Pending | Pending | Public subdomain needed. | Await InfinityFree account, HTTPS and deployed verification. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -374,13 +369,15 @@ Review exchange. Read only the committed prototype 0f19132 from TSIS01-work usin
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
 | Check | Why it stays |
 | --- | --- |
-| | |
-
----
+| E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
+| E2 | evidence/lang-<code>.png for three languages (found none) |
+| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
+| L10 | section 7.2: no test in: deployed-site |
+| L11 | section 7.4: a test with another person: what they tried, found, and what you corrected |
+| L14 | section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
+| L15 | section 10: 30 words, the task asks for 400-600 |
 
 ## 10. Reflection
 
