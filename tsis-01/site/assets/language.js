@@ -12,6 +12,10 @@ function fromAddress() {
 }
 
 function fromViewport() {
+  if (regions.some(region => "#" + region.id === location.hash)) {
+    fromAddress();
+    return;
+  }
   const readingLine = Math.min(innerHeight * 0.3, 170);
   const visible = regions.filter(region => {
     const bounds = region.getBoundingClientRect();

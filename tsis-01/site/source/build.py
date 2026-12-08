@@ -10,6 +10,12 @@ locales = json.loads((SOURCE / "content.json").read_text(encoding="utf-8"))
 template = Template((SOURCE / "page.tmpl").read_text(encoding="utf-8"))
 names = {"kk": "Қазақша", "ru": "Русский", "en": "English"}
 
+expected_keys = set(locales["en"])
+for code in names:
+    differences = set(locales[code]) ^ expected_keys
+    if differences:
+        raise ValueError(f"{code}: inconsistent translation keys: {sorted(differences)}")
+
 def render(locale, target, base):
     links = []
     alternates = []

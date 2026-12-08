@@ -10,25 +10,40 @@
 <link rel="alternate" hreflang="en" href="../en/index.html">
 <link rel="stylesheet" href="../assets/style.css">
 <script defer src="../assets/language.js"></script>
+<script defer src="../assets/checker.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="shell mast">
 <a class="brand" href="#about"><span class="mark" aria-hidden="true">b.</span> Биржан</a>
-<nav class="sections" aria-label="Основная навигация"><a href="#about">Обо мне</a><a href="#projects">Проекты</a><a href="#learning">Учёба</a><a href="#contact">Контакты</a></nav>
+<nav class="sections" aria-label="Основная навигация"><a href="#about">Обо мне</a><a href="#personal">Музыка и дебаты</a><a href="#projects">Проекты</a><a href="#learning">Учёба</a><a href="#contact">Контакты</a></nav>
 <nav class="languages" aria-label="Язык"><a href="../kk/index.html" hreflang="kk" lang="kk" aria-label="Қазақша">KK</a> <a href="../ru/index.html" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a> <a href="../en/index.html" hreflang="en" lang="en" aria-label="English">EN</a></nav>
 </header>
 <main id="main" class="shell" tabindex="-1">
 <section class="hero" id="about" tabindex="-1">
 <div><p class="eyebrow"><i></i>Портфолио студента</p><h1>Биржан<span>.</span></h1><p class="intro">Я изучаю информационные системы в КБТУ. В учебных проектах разбираю, как перевести обычный вопрос в точное правило для программы.</p><a class="button" href="#projects">Посмотреть проекты <span aria-hidden="true">↘</span></a></div>
-<figure><img src="../assets/equipment.svg" width="600" height="380" alt=""><figcaption>Эскиз оборудования <span aria-hidden="true">A—A</span></figcaption></figure>
+<figure><img src="../assets/dombyra.svg" width="600" height="380" alt=""><figcaption>Домбра · двухструнный инструмент <span aria-hidden="true">♩</span></figcaption></figure>
+</section>
+<section id="personal" class="personal" tabindex="-1">
+<div><p class="eyebrow"><i></i>Музыка и дебаты</p><h2>Помимо учёбы</h2></div>
+<div class="bio"><h3>На сцене</h3><p>Я играю на домбре. В школе выступал на мероприятиях и концертах.</p><h3>На дебатах</h3><p>Я также участвовал в школьных дебатах.</p></div>
 </section>
 <section id="projects" class="work" tabindex="-1"><p class="eyebrow"><i></i>Учебные работы</p><h2>Проекты</h2>
 <div class="cards">
 <article id="smart-campus" tabindex="-1"><p class="topic">Доступность аудиторий</p><h3><a href="#smart-campus">Smart Campus</a></h3><p>Свободна ли аудитория между занятиями? Smart Campus сопоставляет нужное время с существующими бронями.</p><dl><dt>Правило</dt><dd>Интервалы бронирования могут соприкасаться границами. При пересечении интервалов возникает конфликт.</dd><dt>Пример</dt><dd>Бронь заканчивается в 11:00. Если других ограничений нет, аудитория доступна с 11:00 до 11:30.</dd></dl></article>
-<article id="equipment-desk" tabindex="-1"><p class="topic">Заявки на оборудование</p><h3><a href="#equipment-desk">Equipment Desk</a></h3><p>Equipment Desk моделирует выдачу оборудования студентам из общего запаса.</p><dl><dt>Правило</dt><dd>Заявку можно выполнить, если в наличии достаточно единиц оборудования.</dd><dt>Пример</dt><dd>В наличии два проектора. Заявку на два можно выполнить, а на три проекторов не хватит.</dd></dl></article>
-</div></section>
-<div class="notes"><section id="learning" tabindex="-1"><p class="eyebrow"><i></i>Учебные заметки</p><h2>Учёба</h2><p>Я изучаю Python и базы данных. Моя следующая цель — написать запрос для учёта оборудования и проверить, что он покажет после выдачи последнего устройства.</p></section>
-<section id="contact" tabindex="-1"><h2>Контакты</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">Мой профиль на GitHub <span aria-hidden="true">↗</span></a><p>На сайте нет форм и аналитики. Само портфолио не сохраняет данные в браузере. Ссылка ведёт в мой публичный профиль на GitHub.</p></section></div>
+<article id="equipment-desk" tabindex="-1"><p class="topic">Заявки на комплекты</p><h3><a href="#equipment-desk">Equipment Desk</a></h3><p>Equipment Desk проверяет, можно ли принять заявку на комплекты оборудования.</p><dl><dt>Правило</dt><dd>Открытый пункт выдачи принимает заявки на 1–4 комплекта. Закрытый пункт заявки не принимает.</dd><dt>Пример</dt><dd>Если пункт открыт, заявку на четыре комплекта примут. Если он закрыт, ту же заявку отклонят.</dd></dl><a class="try" href="#kit-checker">Проверить заявку ↓</a></article>
+</div>
+<section id="kit-checker" class="checker" tabindex="-1">
+<h3>Проверить заявку</h3>
+<fieldset hidden data-checker><legend class="sr-only">Проверить заявку</legend>
+<label for="kit-count">Количество комплектов (1–4)<input id="kit-count" type="text" inputmode="numeric" pattern="[1-4]" required value="1" aria-describedby="kit-result"></label>
+<label for="desk-status">Пункт выдачи<select id="desk-status"><option value="open">Открыт</option><option value="closed">Закрыт</option></select></label>
+<button type="button" id="check-request">Проверить</button>
+</fieldset>
+<output id="kit-result" for="kit-count desk-status" aria-live="polite" aria-atomic="true" data-invalid="Введите целое число от 1 до 4." data-accept="Заявка принята. Пункт выдачи открыт." data-decline="Заявка отклонена. Пункт выдачи закрыт."></output>
+<noscript><p>Чтобы проверить заявку, включите JavaScript.</p></noscript>
+</section></section>
+<div class="notes"><section id="learning" tabindex="-1"><p class="eyebrow"><i></i>Что я изучаю</p><h2>Учёба</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul><h3 class="goal">Следующая учебная цель</h3><p>Хочу подключить программу на Python к PostgreSQL и с помощью запроса проверить вымышленные данные о бронировании аудиторий.</p></section>
+<section id="contact" tabindex="-1"><h2>Контакты</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">Мой профиль на GitHub <span aria-hidden="true">↗</span></a><p>Проверка выполняется в браузере. Введённые данные не отправляются и не сохраняются сайтом. На сайте нет аналитики. Ссылка ведёт в мой публичный профиль на GitHub.</p></section></div>
 </main><footer class="shell"><b>Биржан</b><a href="#about">Наверх ↑</a></footer>
 </body></html>

@@ -71,3 +71,22 @@ footer { justify-content: space-between; padding-block: 1.4rem; font-size: .88re
   .cards { gap: 2.3rem; }
   .notes section + section { border-top: 1px solid var(--rule); padding-top: 1.6rem; }
 }
+.personal { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1.6rem,4vw,4rem); border-top: 1px solid var(--ink); padding-block: clamp(2rem,4vw,4rem); }
+.bio h3, .goal { font-size: 1.22rem; letter-spacing: -.025em; }
+.bio h3:first-child { margin-top: .15rem; }
+.bio p { line-height: 1.6; }
+.bio p + h3 { margin-top: 1.15rem; }
+.stack { display: flex; gap: .5rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.stack li { padding: .35rem .6rem; border: 1px solid var(--rule); font: .9rem ui-monospace, monospace; }
+.try { display: inline-block; color: var(--blue); font-weight: bold; margin-top: 1rem; }
+.checker { margin-top: 2rem; padding: clamp(1.1rem,3vw,2rem); background: #e9edf1; border-left: 3px solid var(--blue); }
+.checker h3 { font-size: 1.65rem; }
+.checker fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; border: 0; margin: 1rem 0 0; padding: 0; }
+.checker fieldset[hidden] { display: none; }
+.checker label { display: grid; gap: .3rem; color: var(--muted); font-weight: bold; font-size: .9rem; }
+.checker input, .checker select, .checker button { padding: .6rem .8rem; font: inherit; min-height: 44px; border: 1px solid var(--muted); color: var(--ink); background: white; border-radius: 0; }
+.checker input { width: 7rem; }
+.checker button { color: white; background: var(--blue); border-color: var(--blue); cursor: pointer; }
+.checker output { display: block; font-weight: bold; margin-top: .8rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) { .personal { grid-template-columns: 1fr; } }

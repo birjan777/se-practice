@@ -8,25 +8,40 @@
 $alternates
 <link rel="stylesheet" href="${base}assets/style.css">
 <script defer src="${base}assets/language.js"></script>
+<script defer src="${base}assets/checker.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">$skip</a>
 <header class="shell mast">
 <a class="brand" href="#about"><span class="mark" aria-hidden="true">b.</span> $name</a>
-<nav class="sections" aria-label="$nav"><a href="#about">$about</a><a href="#projects">$projects</a><a href="#learning">$learning</a><a href="#contact">$contact</a></nav>
+<nav class="sections" aria-label="$nav"><a href="#about">$about</a><a href="#personal">$personal</a><a href="#projects">$projects</a><a href="#learning">$learning</a><a href="#contact">$contact</a></nav>
 <nav class="languages" aria-label="$languages">$switcher</nav>
 </header>
 <main id="main" class="shell" tabindex="-1">
 <section class="hero" id="about" tabindex="-1">
 <div><p class="eyebrow"><i></i>$kicker</p><h1>$name<span>.</span></h1><p class="intro">$intro</p><a class="button" href="#projects">$cta <span aria-hidden="true">↘</span></a></div>
-<figure><img src="${base}assets/equipment.svg" width="600" height="380" alt=""><figcaption>$figure <span aria-hidden="true">A—A</span></figcaption></figure>
+<figure><img src="${base}assets/dombyra.svg" width="600" height="380" alt=""><figcaption>$figure <span aria-hidden="true">♩</span></figcaption></figure>
+</section>
+<section id="personal" class="personal" tabindex="-1">
+<div><p class="eyebrow"><i></i>$personal</p><h2>$personal_title</h2></div>
+<div class="bio"><h3>$music</h3><p>$music_body</p><h3>$debate</h3><p>$debate_body</p></div>
 </section>
 <section id="projects" class="work" tabindex="-1"><p class="eyebrow"><i></i>$work</p><h2>$projects</h2>
 <div class="cards">
 <article id="smart-campus" tabindex="-1"><p class="topic">$room</p><h3><a href="#smart-campus">Smart Campus</a></h3><p>$room_text</p><dl><dt>$rule</dt><dd>$room_rule</dd><dt>$example</dt><dd>$room_example</dd></dl></article>
-<article id="equipment-desk" tabindex="-1"><p class="topic">$desk</p><h3><a href="#equipment-desk">Equipment Desk</a></h3><p>$desk_text</p><dl><dt>$rule</dt><dd>$desk_rule</dd><dt>$example</dt><dd>$desk_example</dd></dl></article>
-</div></section>
-<div class="notes"><section id="learning" tabindex="-1"><p class="eyebrow"><i></i>$study</p><h2>$learning</h2><p>$study_body</p></section>
+<article id="equipment-desk" tabindex="-1"><p class="topic">$desk</p><h3><a href="#equipment-desk">Equipment Desk</a></h3><p>$desk_text</p><dl><dt>$rule</dt><dd>$desk_rule</dd><dt>$example</dt><dd>$desk_example</dd></dl><a class="try" href="#kit-checker">$try_it ↓</a></article>
+</div>
+<section id="kit-checker" class="checker" tabindex="-1">
+<h3>$try_it</h3>
+<fieldset hidden data-checker><legend class="sr-only">$try_it</legend>
+<label for="kit-count">$quantity<input id="kit-count" type="text" inputmode="numeric" pattern="[1-4]" required value="1" aria-describedby="kit-result"></label>
+<label for="desk-status">$status<select id="desk-status"><option value="open">$open</option><option value="closed">$closed</option></select></label>
+<button type="button" id="check-request">$check</button>
+</fieldset>
+<output id="kit-result" for="kit-count desk-status" aria-live="polite" aria-atomic="true" data-invalid="$invalid" data-accept="$accept" data-decline="$decline"></output>
+<noscript><p>$nojs</p></noscript>
+</section></section>
+<div class="notes"><section id="learning" tabindex="-1"><p class="eyebrow"><i></i>$study</p><h2>$learning</h2><ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Java</li><li>Git</li></ul><h3 class="goal">$goal</h3><p>$study_body</p></section>
 <section id="contact" tabindex="-1"><h2>$contact</h2><a class="contact" href="https://github.com/birjan777" rel="noreferrer">$connect <span aria-hidden="true">↗</span></a><p>$privacy</p></section></div>
 </main><footer class="shell"><b>$name</b><a href="#about">$top ↑</a></footer>
 </body></html>
