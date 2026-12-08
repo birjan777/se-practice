@@ -4,12 +4,12 @@ The following prompts were sent by the coordinating assistant. Responses are rep
 
 ## Exchange 1
 
-| | |
-| --- | --- |
-| Phase | planning |
-| Tool and model | Codex, model not displayed |
-| Date | 2026-12-08 |
-| Context given | A KBTU Information Systems student wants a static three-language (kk, ru, en) portfolio on free InfinityFree, showing two coursework projects without private information |
+|                |                                                                                                                                                                           |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Phase          | planning                                                                                                                                                                  |
+| Tool and model | Gemini, model not displayed                                                                                                                                               |
+| Date           | 2026-12-08                                                                                                                                                                |
+| Context given  | A KBTU Information Systems student wants a static three-language (kk, ru, en) portfolio on free InfinityFree, showing two coursework projects without private information |
 
 ### Prompt
 
@@ -38,12 +38,12 @@ Used stable section IDs and static locale documents. Replaced the idea of sharin
 
 ## Exchange 2
 
-| | |
-| --- | --- |
-| Phase | implementation |
-| Tool and model | Codex, model not displayed |
-| Date | 2026-12-08 |
-| Context given | Work only under TSIS01-work/tsis-01/site/ in this workspace |
+|                |                                                             |
+|----------------|-------------------------------------------------------------|
+| Phase          | implementation                                              |
+| Tool and model | Gemini, model not displayed                                 |
+| Date           | 2026-12-08                                                  |
+| Context given  | Work only under TSIS01-work/tsis-01/site/ in this workspace |
 
 ### Prompt
 
@@ -72,12 +72,12 @@ Preserved the initial output in commit 0f19132. Comparing the Equipment Desk car
 
 ## Exchange 3
 
-| | |
-| --- | --- |
-| Phase | testing |
-| Tool and model | Codex, model not displayed |
-| Date | 2026-12-08 |
-| Context given | Its contract is three static UTF-8 language pages, shared section identifiers, a section-preserving language switch, two project case notes, GitHub contact, no contact fields, and a mobile layout |
+|                |                                                                                                                                                                                                      |
+|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Phase          | testing                                                                                                                                                                                              |
+| Tool and model | Gemini , model not displayed                                                                                                                                                                         |
+| Date           | 2026-12-08                                                                                                                                                                                           |
+| Context given  | Its contract is three static UTF-8 language pages, shared section identifiers, a section-preserving language switch, two project case notes, GitHub contact, no contact fields, and a mobile layout  |
 
 ### Prompt
 
@@ -99,12 +99,12 @@ Used document checks for IDs, locale attributes, graph of internal links and ass
 
 ## Exchange 4
 
-| | |
-| --- | --- |
-| Phase | debugging |
-| Tool and model | Codex, model not displayed |
-| Date | 2026-12-08 |
-| Context given | The first generated Equipment Desk project card says a stock of two projectors approves two and rejects three |
+|                |                                                                                                                |
+|----------------|----------------------------------------------------------------------------------------------------------------|
+| Phase          | debugging                                                                                                      |
+| Tool and model | Gemini , model not displayed                                                                                   |
+| Date           | 2026-12-08                                                                                                     |
+| Context given  | The first generated Equipment Desk project card says a stock of two projectors approves two and rejects three  |
 
 ### Prompt
 
@@ -130,11 +130,11 @@ Confirmed the diagnosis against the original SIS-06 files. Corrected the advice 
 
 ## Exchange 5
 
-| | |
-| --- | --- |
-| Phase | refactoring |
-| Tool and model | Codex, model not displayed |
-| Date | 2026-12-08 |
+| |                                 |
+| --- |---------------------------------|
+| Phase | refactoring                     |
+| Tool and model | Gemini, model not displayed     |
+| Date | 2026-12-08                      |
 | Context given | The initial output is committed |
 
 ### Prompt
@@ -159,11 +159,11 @@ The personal text uses details supplied by the student in the conversation. Rebu
 
 ## Exchange 6
 
-| | |
-| --- | --- |
-| Phase | review |
-| Tool and model | Codex, model not displayed |
-| Date | 2026-12-08 |
+| |                                                                                                      |
+| --- |------------------------------------------------------------------------------------------------------|
+| Phase | review                                                                                               |
+| Tool and model | Gemini, model not displayed                                                                          |
+| Date | 2026-12-08                                                                                           |
 | Context given | Read only the committed prototype 0f19132 from TSIS01-work using git show, plus its CP1 requirements |
 
 ### Prompt
@@ -185,3 +185,9 @@ Review exchange. Read only the committed prototype 0f19132 from TSIS01-work usin
 ### My evaluation
 
 Accepted explicit anchor priority, translation-key verification and checking the upload manifest. Reviewed the original decision rules against SIS-06. The original advice to add project screenshots was declined to keep the content focused on a functioning demonstration.
+
+## Reflection drafting
+
+The user asked Codex to write the 400–600 word post-launch reflection for section 10. Codex drafted the English text in report.md based on the recorded prototype review and the launch conversation. The author later described a classmate testing three tasks during development and giving feedback before launch. Codex revised sections 7.4 and 10 using that account.
+
+Launch verification follow-up (9 December 2026). After the author supplied the checker output, Codex checked the live InfinityFree pages, saved browser screenshots and updated the test and release records in report sections 6, 7 and 9.

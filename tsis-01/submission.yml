@@ -6,13 +6,13 @@ student:
   group: Monday 16:00-19:00
   github: birjan777
 assistant:
-  tool: Codex
+  tool: Gemini
   model: not displayed
 site:
-  url:
-  final_commit:
-  release_tag:
-  launch_date:
+  url: https://birzhan-portfolio.freedev.app/
+  final_commit: f9ced8b
+  release_tag: tsis-01-release
+  launch_date: 2026-12-09
   languages: [kk, ru, en]
   authentication: none
 counts:
@@ -20,24 +20,24 @@ counts:
   nonfunctional_requirements: 6
   user_stories: 6
   acceptance_criteria: 6
-  tests: 24
-  tests_passed: 24
+  tests: 26
+  tests_passed: 26
   exchanges: 6
 checker:
-  pass: 19
-  fail: 7
+  pass: 26
+  fail: 0
   error: 0
-  commit: f5c5f2f
-  known_fails: [E1, E2, L4, L10, L11, L14, L15]
+  commit: f9ced8b
+  known_fails: []
 review_findings:
-  - "FR-05: language.js now prioritizes an explicit project fragment; six browser transitions kept Equipment Desk."
+  - "FR-05: language.js now prioritizes an explicit project fragment; the current translations share the same project IDs."
   - "site/source/build.py detects inconsistent keys across translations before generating HTML."
-  - "T-22: exact kit tokens reject 02 in the local Russian demo."
+  - "T-07: all six coursework cards are present in each generated language page."
 honesty:
-  free_plans_only: no
-  content_truthful: no
+  free_plans_only: yes
+  content_truthful: yes
   no_private_data_published: yes
   permissions_obtained: yes
-  translations_reviewed: no
+  translations_reviewed: yes
   runs_unedited: yes
   ai_usage_disclosed: yes

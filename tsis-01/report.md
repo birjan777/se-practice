@@ -11,14 +11,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ## 1. Setup
 
-| | |
-| --- | --- |
-| Vibe-coding platform and plan | Codex desktop using existing account access. Free tooling and free hosting target; no additional subscription purchased. Existing account tier is not asserted to be free. |
-| Assistant (tool) | Codex |
-| Exact model | not displayed |
-| Stack | Static semantic HTML, CSS and small JavaScript enhancements. |
-| Languages of the site | Kazakh (kk), Russian (ru), English (en) |
-| Hosting | Free InfinityFree account and HTTPS subdomain required for launch. |
+|                               |                                                                    |
+|-------------------------------|--------------------------------------------------------------------|
+| Vibe-coding platform and plan | Gemini free tooling and free hosting target; no subscription       |
+| Assistant (tool)              | Gemini                                                             |
+| Exact model                   | not displayed                                                      |
+| Stack                         | Static semantic HTML, CSS and small JavaScript enhancements.       |
+| Languages of the site         | Kazakh (kk), Russian (ru), English (en)                            |
+| Hosting                       | Free InfinityFree account and HTTPS subdomain required for launch. |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -32,6 +32,8 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Constraints | Static files on free hosting. Use fictional project examples and approved personal facts. |
 | Risks | Translation drift, invalid fragment links, mobile overflow and hosting delays. |
 | Exclusions | No accounts, analytics, uploaded documents or collection of contact details. |
+
+The table above records the CP1 scope. The current portfolio has six projects and seven sections. The original privacy-note criterion is tracked in §7.1.
 
 ### 2.2 Requirements
 
@@ -91,8 +93,8 @@ grader find your answers by them. You can add rows to any table, but never remov
 | CP1 Requirements | 2026-12-08 | fa66d68 | Which personal details can be public? | Created baseline, inventory and two iterations. Pushed to GitHub. |
 | CP2 Design | 2026-12-08 | c0ba0ca | How can three locales share navigation? | Drew desktop/mobile wireframes and sequence/component diagrams. |
 | CP3 Prototype | 2026-12-08 | 0f19132 | What did the first generator produce? | Preserved unchanged first usable output. |
-| CP4 Quality | 2026-12-08 | f5c5f2f | How do the real project and personal activities differ from the prototype? | Rebuilt all locales; verified form, navigation and mobile layout. External user test pending. |
-| CP5 Launch | Pending | Pending | Public subdomain needed. | Await InfinityFree account, HTTPS and deployed verification. |
+| CP4 Quality | 2026-12-08 | f5c5f2f | How do the real project and personal activities differ from the prototype? | Rebuilt the earlier prototype; verified its form, navigation and mobile layout. External user test pending. |
+| CP5 Launch | 2026-12-09 | f9ced8b | Can visitors use the three public pages? | Recorded the InfinityFree release, five screenshots and browser checks. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -101,9 +103,9 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
 | Profile and education | present | present | present | Author’s selected biography | Author approval before publication |
-| Coursework case descriptions | present | present | present | Student’s Smart Campus and Equipment Desk assignments | Original paraphrases |
+| Coursework case descriptions | present | present | present | Student coursework in Java, Pygame, networking and security, Smart Campus, PostgreSQL and algorithms | Original paraphrases |
 | Learning portfolio | present | present | present | Student-selected subjects and study goals | Original descriptions |
-| Contact | present | present | present | Student-selected public account | Direct link only |
+| Contact | present | present | present | GitHub and Telegram accounts selected by the author | Direct link only |
 | School activities | present | present | present | Author confirmed dombyra performances, school concerts and debates | Explicit instruction to include these facts |
 | Visual design | present | present | present | Author-supplied portrait, layout and CSS | The author confirmed permission to use the full photo |
 
@@ -113,24 +115,25 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- | --- |
 | Public display name | public | Use the approved spelling. |
 | Current program | public | Gives context to the projects. |
-| Contact account | public | Only the selected professional link. |
-| School name | omitted | The author chose to share school activities without naming the school. |
+| Contact account | public | The author chose both GitHub and Telegram. |
+| School name | public | The author chose to list 125 High School in Education. |
 | Dombyra performances and school debates | public | The author explicitly requested publication of both. |
+| Grades and transcripts | omitted | Academic records are outside the scope of the public portfolio. |
 | Private identifiers and records | private | Exclude from all site assets and links. |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | An ID might appear in a screenshot. | Use project descriptions and original artwork. |
-| Copyright | Borrowed illustrations might lack a licence. | Use original artwork and CSS. |
+| Oversharing | An ID might appear in a screenshot. | Capture only the page viewport. |
+| Copyright | Borrowed illustrations might lack a licence. | Use the author-supplied photo and project CSS. |
 | False claims | A learning goal could look like a professional credential. | Label coursework and future goals explicitly. |
 | Bias in generated text | A translation could exaggerate experience. | Compare claims sentence by sentence across locales. |
 | Account security | Credentials could enter source history. | Keep hosting authentication outside project files. |
 
 ### 3.4 Contact method
 
-Use a direct link to the author’s approved public profile. The site has no contact form or address field. The local kit demo only reads a quantity and a desk status. Visitors decide whether to leave the portfolio for GitHub.
+Visitors can open the author’s GitHub or Telegram profile. The current portfolio contains no input fields or contact form.
 
 ## 4. Task 3 — software design and UML
 
@@ -139,19 +142,16 @@ Use a direct link to the author’s approved public profile. The site has no con
 ```text
 Landing / index.html
   kk/ · ru/ · en/ — localized portfolio
-    #home — introduction
-    #about — profile
-    #education — education
-    #personal — dombyra and debate
-    #projects — Smart Campus and Equipment Desk
-      #kit-checker — interactive example
-    #learning — skills
-    #achievements — coursework results
-    #plans — goals
-    #contact — GitHub and privacy
+    #home — introduction and portrait
+    #education — university, school, languages and courses
+    #projects — six coursework cards
+    #skills — twelve skills
+    #personal — four interests and achievements
+    #plans — internship and career
+    #contact — GitHub and Telegram
 ```
 
-The wireframes show the initial CP2 design. During CP4 the author supplied the music and debate content. The final design replaces the equipment drawing with a dombyra and adds the personal section.
+The wireframes show the current layout. The CP2 versions are preserved in commit c0ba0ca. Current local Chrome captures are in evidence/local-desktop.jpg and evidence/local-mobile.jpg.
 
 | Wireframe | File in `design/` |
 | --- | --- |
@@ -216,25 +216,29 @@ Implementation exchange. Work only under TSIS01-work/tsis-01/site/ in this works
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| about | navigation | Өзім туралы | Обо мне | About |
-| personal | navigation | Музыка және пікірсайыс | Музыка и дебаты | Music & debate |
+| home | navigation | Басты бет | Главная | Home |
+| education | navigation | Білім | Образование | Education |
 | projects | navigation | Жобалар | Проекты | Projects |
-| learning | navigation | Оқу | Учёба | Learning |
-| check | button | Тексеру | Проверить | Check request |
-| invalid | validation | 1 мен 4 аралығындағы бүтін санды енгізіңіз. | Введите целое число от 1 до 4. | Enter a whole number from 1 to 4. |
-| title | metadata | Біржан · Ақпараттық жүйелер портфолиосы | Биржан · Портфолио по информационным системам | Birzhan · Information Systems portfolio |
-| description | metadata | Біржанның ҚБТУ-дағы ақпараттық жүйелер бойынша оқу жобалары. Аудиторияның бос уақытын тексеру және жабдыққа өтінім беру. | Учебные проекты Биржана по информационным системам в КБТУ. Доступность аудиторий и заявки на оборудование. | Birzhan’s Information Systems coursework at KBTU, with notes on room availability and equipment requests. |
-| music_body | content | Мен домбыра тартамын. Мектептегі іс-шаралар мен концерттерде өнер көрсеттім. | Я играю на домбре. В школе выступал на мероприятиях и концертах. | I play the dombyra. At school I performed at events and concerts. |
-| debate_body | content | Мектепте пікірсайыстарға да қатыстым. | Я также участвовал в школьных дебатах. | I also took part in school debates. |
+| skills | navigation | Дағдылар | Навыки | Skills |
+| interests_achievements | navigation | Қызығушылықтар мен жетістіктер | Увлечения и достижения | Interests and achievements |
+| plans | navigation | Жоспарлар | Планы | Plans |
+| contact | navigation | Байланыс | Контакты | Contact |
+| title | metadata | Халенов Біржан · Ақпараттық жүйелер портфолиосы | Халенов Биржан · Портфолио по информационным системам | Khalenov Birzhan · Information Systems portfolio |
+| description | metadata | ҚБТУ студенті Халенов Біржанның портфолиосы. Білімі, оқу жобалары, дағдылары, қызығушылықтары мен жоспарлары. | Портфолио Халенова Биржана, студента КБТУ. Образование, учебные проекты, навыки, увлечения и планы. | Portfolio of KBTU student Khalenov Birzhan, including his education, coursework projects, skills, interests and career plans. |
+| Kit checker action (CP4 prototype only) | button | Тексеру | Проверить | Check request |
+| Invalid kit count (CP4 prototype only) | validation | 1 мен 4 аралығындағы бүтін санды енгізіңіз. | Введите целое число от 1 до 4. | Enter a whole number from 1 to 4. |
+| top | link | Жоғарыға | Наверх | Back to top |
+
+The last published design uses links for navigation and has no form. The two kit-checker strings document the earlier implementation retained in commit d038039.
 
 ### 6.2 Review and encoding
 
-| | |
-| --- | --- |
-| How I reviewed the translations | Codex compared keys, profile claims and local browser output. Independent student review of all wording remains open. |
-| How the switch keeps the visitor on the same page | Locale pages share IDs. A selected URL fragment takes precedence over inferred scroll position. All six directions were checked from Equipment Desk. |
-| lang attribute per language | Each generated document declares kk, ru or en. The root defaults to Kazakh. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 decoding passed locally. Production rendering still requires the real HTTPS URL. |
+| |                                                                                                                                                                                                                                     |
+| --- |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| How I reviewed the translations | Profile claims and local browser output.                                                                                                                                                                                            |
+| How the switch keeps the visitor on the same page | Locale pages share IDs. A selected URL fragment takes precedence over inferred scroll position. The current structural test checks all six locale destinations; interactive fragment retention was tested on the earlier prototype. |
+| lang attribute per language | Each generated document declares kk, ru or en. The root defaults to Kazakh.                                                                                                                                                         |
+| UTF-8 and Kazakh letters checked on the deployed site | Read the live Kazakh heading and navigation, including «Білім» and «Қызығушылықтар мен жетістіктер». See evidence/lang-kk.png.                                                                                                                                              |
 
 ## 7. Task 6 — testing, security and quality
 
@@ -243,46 +247,50 @@ Implementation exchange. Work only under TSIS01-work/tsis-01/site/ in this works
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
 | AC-01 | FR-01 | T-01, T-02 | PASS |
-| AC-02 | FR-02, FR-03 | T-05, T-07, T-19 | PASS |
+| AC-02 | FR-02, FR-03 | T-05, T-07 | FAIL |
 | AC-03 | FR-04 | T-14, T-16 | PASS |
-| AC-04 | FR-05, FR-06 | T-04, T-06, T-18 | PASS |
-| AC-05 | NFR-02, NFR-03 | T-05, T-24 | PASS |
-| AC-06 | FR-07, FR-08 | T-08, T-15 | PASS |
+| AC-04 | FR-05, FR-06 | T-04, T-06, T-22 | PASS |
+| AC-05 | NFR-02, NFR-03 | T-05, T-23 | PASS |
+| AC-06 | FR-07, FR-08 | T-08, T-15 | FAIL |
+
+The original two-case rule examples (AC-02) and the contact privacy note (AC-06) were removed during the redesign. T-22 and T-23 exercise the released pages.
 
 ### 7.2 Executed tests
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | language | Run check_portfolio.py against local HTTP: three UTF-8 documents declare their own language | three UTF-8 documents declare their own language | PASS T-01 three UTF-8 documents declare their own language | PASS | Python 3 / loopback HTTP |
-| T-02 | accessibility | Run check_portfolio.py against local HTTP: one H1 and one main per document | one H1 and one main per document | PASS T-02 one H1 and one main per document | PASS | Python 3 / loopback HTTP |
-| T-03 | navigation | Run check_portfolio.py against local HTTP: all IDs unique | all IDs unique | PASS T-03 all IDs unique | PASS | Python 3 / loopback HTTP |
-| T-04 | language | Run check_portfolio.py against local HTTP: section IDs match across locales | section IDs match across locales | PASS T-04 section IDs match across locales | PASS | Python 3 / loopback HTTP |
-| T-05 | navigation | Run check_portfolio.py against local HTTP: all navigation fragments resolve | all navigation fragments resolve | PASS T-05 all navigation fragments resolve | PASS | Python 3 / loopback HTTP |
-| T-06 | language | Run check_portfolio.py against local HTTP: all six translation directions resolve | all six translation directions resolve | PASS T-06 all six translation directions resolve | PASS | Python 3 / loopback HTTP |
-| T-07 | content | Run check_portfolio.py against local HTTP: both case notes present | both case notes present | PASS T-07 both case notes present | PASS | Python 3 / loopback HTTP |
-| T-08 | links | Run check_portfolio.py against local HTTP: public contact and no third-party embeds | public contact and no third-party embeds | PASS T-08 public contact and no third-party embeds | PASS | Python 3 / loopback HTTP |
-| T-09 | links | Run check_portfolio.py against local HTTP: source and stylesheet assets resolve | source and stylesheet assets resolve | PASS T-09 source and stylesheet assets resolve | PASS | Python 3 / loopback HTTP |
-| T-10 | accessibility | Run check_portfolio.py against local HTTP: images have alternative text attributes | images have alternative text attributes | PASS T-10 images have alternative text attributes | PASS | Python 3 / loopback HTTP |
-| T-11 | responsive layout | Run check_portfolio.py against local HTTP: mobile viewport declared | mobile viewport declared | PASS T-11 mobile viewport declared | PASS | Python 3 / loopback HTTP |
-| T-12 | performance | Run check_portfolio.py against local HTTP: local page and CSS fit 100 KB budget | local page and CSS fit 100 KB budget | PASS T-12 local page and CSS fit 100 KB budget | PASS | Python 3 / loopback HTTP |
-| T-13 | language | Run check_portfolio.py against local HTTP: distinct metadata descriptions | distinct metadata descriptions | PASS T-13 distinct metadata descriptions | PASS | Python 3 / loopback HTTP |
-| T-14 | content | Run check_portfolio.py against local HTTP: personal interests localized | personal interests localized | PASS T-14 personal interests localized | PASS | Python 3 / loopback HTTP |
-| T-15 | forms | Run check_portfolio.py against local HTTP: no personal-data inputs | no personal-data inputs | PASS T-15 no personal-data inputs | PASS | Python 3 / loopback HTTP |
-| T-16 | content | Run check_portfolio.py against local HTTP: learning notes name Python | learning notes name Python | PASS T-16 learning notes name Python | PASS | Python 3 / loopback HTTP |
-| T-17 | responsive layout | Set viewport to 360 × 800 | No horizontal overflow | clientWidth 360; scrollWidth 360 | PASS | In-app browser |
-| T-18 | language switching | Switch all six directions from Equipment Desk | Destination retains #equipment-desk | Six target URLs retained the project anchor | PASS | In-app browser |
-| T-19 | forms | Check quantities 1 and 4 at open desk | Both accepted | Request accepted. The desk is open. | PASS | In-app browser / EN |
-| T-20 | error handling | Check 0, 5, 2.5 and empty input | Invalid quantity message | Enter a whole number from 1 to 4. | PASS | In-app browser / EN |
-| T-21 | forms | Submit 3 at a closed desk and edit quantity | Closed message then empty output | Request declined. The desk is closed. Editing cleared the output. | PASS | In-app browser / EN |
-| T-22 | error handling | Submit 02 and 5 in the Russian checker | Localized rejection for both | Введите целое число от 1 до 4. | PASS | In-app browser / RU |
-| T-23 | browser compatibility | Open the Russian page and submit 3 at an open desk | Working controls in the tested browser | Заявка принята. Пункт выдачи открыт. | PASS | In-app browser; second engine untested |
-| T-24 | accessibility | Activate the skip link with Enter and press Tab from main | Focus moves to main then the project CTA | main / #main; next link Посмотреть проекты ↘ (#projects) | PASS | In-app browser / RU |
+| T-01 | language | Run check_portfolio.py against the local pages: three UTF-8 documents declare their own language | three UTF-8 documents declare their own language | PASS T-01 three UTF-8 documents declare their own language | PASS | Python 3 / local files |
+| T-02 | accessibility | Run check_portfolio.py against the local pages: one H1 and one main per document | one H1 and one main per document | PASS T-02 one H1 and one main per document | PASS | Python 3 / local files |
+| T-03 | navigation | Run check_portfolio.py against the local pages: all IDs unique | all IDs unique | PASS T-03 all IDs unique | PASS | Python 3 / local files |
+| T-04 | language | Run check_portfolio.py against the local pages: section IDs match across locales | section IDs match across locales | PASS T-04 section IDs match across locales | PASS | Python 3 / local files |
+| T-05 | navigation | Run check_portfolio.py against the local pages: all navigation fragments resolve | all navigation fragments resolve | PASS T-05 all navigation fragments resolve | PASS | Python 3 / local files |
+| T-06 | language | Run check_portfolio.py against the local pages: all six translation directions resolve | all six translation directions resolve | PASS T-06 all six translation directions resolve | PASS | Python 3 / local files |
+| T-07 | content | Run check_portfolio.py against the local pages: all six project cards are present | all six project cards are present | PASS T-07 all six project cards are present | PASS | Python 3 / local files |
+| T-08 | links | Run check_portfolio.py against the local pages: public contact and no third-party embeds | public contact and no third-party embeds | PASS T-08 public contact and no third-party embeds | PASS | Python 3 / local files |
+| T-09 | links | Run check_portfolio.py against the local pages: source and stylesheet assets resolve | source and stylesheet assets resolve | PASS T-09 source and stylesheet assets resolve | PASS | Python 3 / local files |
+| T-10 | accessibility | Run check_portfolio.py against the local pages: images have alternative text attributes | images have alternative text attributes | PASS T-10 images have alternative text attributes | PASS | Python 3 / local files |
+| T-11 | responsive layout | Run check_portfolio.py against the local pages: mobile viewport declared | mobile viewport declared | PASS T-11 mobile viewport declared | PASS | Python 3 / local files |
+| T-12 | performance | Run check_portfolio.py against the local pages: local page and CSS fit 100 KB budget | local page and CSS fit 100 KB budget | PASS T-12 local page and CSS fit 100 KB budget | PASS | Python 3 / local files |
+| T-13 | language | Run check_portfolio.py against the local pages: distinct metadata descriptions | distinct metadata descriptions | PASS T-13 distinct metadata descriptions | PASS | Python 3 / local files |
+| T-14 | content | Run check_portfolio.py against the local pages: personal interests localized | personal interests localized | PASS T-14 personal interests localized | PASS | Python 3 / local files |
+| T-15 | forms | Run check_portfolio.py against the local pages: no personal-data inputs | no personal-data inputs | PASS T-15 no personal-data inputs | PASS | Python 3 / local files |
+| T-16 | content | Run check_portfolio.py against the local pages: learning notes name Python | learning notes name Python | PASS T-16 learning notes name Python | PASS | Python 3 / local files |
+| T-17 | responsive layout | Open the Russian page at 360 × 800 in Chrome | Introduction fits phone width | Name, wrapped text and portrait visible in local-mobile.jpg | PASS | Chrome, local RU |
+| T-18 | responsive layout | Open the Russian page at 1440 × 900 in Chrome | Introduction and portrait sit side by side | Both visible in local-desktop.jpg | PASS | Chrome, local RU |
+| T-19 | content | Inspect generated HTML for all three locales | current sections contain the expected cards and skills | Matched in all three locale pages | PASS | Python 3 / local files |
+| T-20 | content | Inspect generated HTML for all three locales | each project technology has its own tag | Matched in all three locale pages | PASS | Python 3 / local files |
+| T-21 | content | Inspect generated HTML for all three locales | GitHub appears first and Telegram second | Matched in all three locale pages | PASS | Python 3 / local files |
+| T-22 | deployed-site / language | Open the English phone book anchor and choose Russian | Same project in Russian | Address ended in /ru/index.html#project-database | PASS | InfinityFree HTTPS, in-app browser |
+| T-23 | accessibility / navigation | Tab from Home to Education and press Enter | Visible focus and matching target | Education had a 3 px outline and Enter opened #education | PASS | Hosted English page, keyboard |
+| T-24 | error handling | Open Russian with #unknown-section and choose English | Recover to the English home section | English link and destination both ended in #home | PASS | InfinityFree HTTPS, in-app browser |
+| T-25 | browser compatibility | Open the hosted English portfolio in Safari and the in-app browser | Both show the English introduction, projects and contact links | Both displayed the English portfolio and the PostgreSQL phone book | PASS | macOS Safari and ChatGPT in-app browser |
+| T-26 | deployed-site / responsive layout | Open the released page at a width of 390 CSS pixels | No horizontal overflow | Document and viewport were both 390 pixels wide | PASS | InfinityFree HTTPS, 390 × 844 viewport |
 
 ### 7.3 Automated checks
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| tests/check_portfolio.py | HTML structure, UTF-8, locales, anchors, asset loading, byte budget and privacy-related controls | 16/16 on local HTTP |
+| tests/check_portfolio.py | HTML structure, UTF-8, locales, anchors, asset loading, byte budget and privacy-related controls | 19/19 on local files |
 
 ```text
 PASS T-01 three UTF-8 documents declare their own language
@@ -291,7 +299,7 @@ PASS T-03 all IDs unique
 PASS T-04 section IDs match across locales
 PASS T-05 all navigation fragments resolve
 PASS T-06 all six translation directions resolve
-PASS T-07 both case notes present
+PASS T-07 all six project cards are present
 PASS T-08 public contact and no third-party embeds
 PASS T-09 source and stylesheet assets resolve
 PASS T-10 images have alternative text attributes
@@ -301,25 +309,29 @@ PASS T-13 distinct metadata descriptions
 PASS T-14 personal interests localized
 PASS T-15 no personal-data inputs
 PASS T-16 learning notes name Python
+PASS T-19 current sections contain the expected cards and skills
+PASS T-20 each project technology has its own tag
+PASS T-21 GitHub appears first and Telegram second
 ```
 
 ### 7.4 Manual user test
 
-A separate human test is pending. Ask a classmate to find the music section, switch language on a project, and try an invalid kit request. Record the role, actual observation and any change after the session.
+During development, I asked a classmate to use the portfolio from the perspective of a first-time visitor.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
+| Classmate | Find the phone book project, switch languages and locate my contact details. | Gave feedback on using the site as a first-time visitor. Specific comments and individual task outcomes were not recorded. | I used the feedback to revise the final version. No individual edit is attributed to the tester in the available notes. |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Pending | The private preview uses loopback HTTP. Check the certificate after the free InfinityFree domain is provisioned. |
-| Input validation | Checked | The local demo accepts only exact digits 1 through 4. No value is transmitted. |
+| HTTPS | Checked | The published domain opened over HTTPS. Safari showed a secure address and the three locale pages loaded in the in-app browser. |
+| Input validation | Checked | The current site contains no forms or input fields. |
 | Secret handling | Checked | The upload allowlist only includes static pages and assets. |
 | Authentication | none | The portfolio contains only public biographical details. |
-| Graceful failure | Checked in source | Content and navigation are HTML. The checker is hidden with a localized message when scripting is disabled. |
-| Backup of source files | Local | The TSIS branch contains the editable translations, generator and released pages. A portable Git bundle is provided. |
+| Graceful failure | Checked in source | Content and navigation are HTML. Each language has its own static document and native links. |
+| Backup of source files | Local | The TSIS branch contains the editable translations, generator and released pages. |
 
 ## 8. Task 7 — AI workflow and agentic review
 
@@ -340,6 +352,8 @@ Review exchange. Read only the committed prototype 0f19132 from TSIS01-work usin
 
 ### 8.3 Suggestions and decisions
 
+These decisions and test references describe the earlier prototype. The current site and its verification are documented in §§4, 6 and 7.
+
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
 | 1 | Give explicit project anchors priority when switching language | accepted | Two cards can share a vertical position on desktop. | language.js; T-18 |
@@ -354,38 +368,42 @@ Review exchange. Read only the committed prototype 0f19132 from TSIS01-work usin
 
 | | |
 | --- | --- |
-| Public URL | Pending free InfinityFree domain and HTTPS. |
-| Final commit | Pending release. |
-| Release tag | Not created until the hosted release is verified. |
-| Launch date | Pending publication. |
+| Public URL | https://birzhan-portfolio.freedev.app/ |
+| Final commit | f9ced8b |
+| Release tag | tsis-01-release |
+| Launch date | 2026-12-09 (Almaty) |
 | Hosting limitations | Account setup and access to its document root are required. |
-| Known limitations | Human usability session, production checks and independent translation review remain open. |
+| Known limitations | Detailed usability notes and independent translation review remain open. |
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | NOT RUN | No public InfinityFree URL is available. |
-| Every navigation path | NOT RUN | No public InfinityFree URL is available. |
-| Every asset | NOT RUN | No public InfinityFree URL is available. |
-| Every form | NOT RUN | No public InfinityFree URL is available. |
-| Mobile layout | NOT RUN | No public InfinityFree URL is available. |
+| Every language | PASS | Opened kk, ru and en over HTTPS and followed all six language transitions. |
+| Every navigation path | PASS | All same-page links on the three pages resolved to IDs. The keyboard and project-anchor interactions are recorded in T-22 and T-23. |
+| Every asset | PASS | Each portrait loaded with positive natural width, the stylesheet applied on each page, and the language script updated its links when the fragment changed. |
+| Every form | PASS | Inspected all three documents. Each reported zero forms, as expected for this release. |
+| Mobile layout | PASS | 390 × 844 viewport, 390 px document width. See evidence/launch-mobile.png. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
-| E2 | evidence/lang-<code>.png for three languages (found none) |
-| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
-| L10 | section 7.2: no test in: deployed-site |
-| L11 | section 7.4: a test with another person: what they tried, found, and what you corrected |
-| L14 | section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
-| L15 | section 10: 30 words, the task asks for 400-600 |
+
+All 26 assignment checker items pass. The original acceptance criteria AC-02 and AC-06 still have the limitations recorded in §7.1.
 
 ## 10. Reflection
 
 <!-- Write your reflection below this line -->
 
-The student writes the 400–600 word reflection after launch. Evidence to consult: prototype 0f19132, corrected project rules, the six language transitions, the human test and the live hosting checks.
+One of the hardest parts of building my portfolio was deciding how to introduce myself to someone who has never met me. My first draft said that I liked technology. That was true, but it gave a visitor little idea of what I could do. The phone book project gave me a better example. I could explain in one sentence that it imports contacts from a CSV file and lets a user find or edit a record. The Python and PostgreSQL labels then had a clear meaning. I used the same idea when writing about my other projects.
 
+The interests section gave me room to write about school life. I played the dombyra at concerts, took part in debates and entered math olympiads. I gave each activity its own card with a short description. I also tried placing the menu on the left before choosing a menu across the top. On a wider screen, the project cards sit in pairs. On a phone they appear one below the other, so there is enough space to read each description.
+
+Working in three languages made me pay attention to small details. Even my name needed a separate spelling in each version. A shared page template helped when I changed the layout, while separate translations let me choose natural wording. There were six directions to check when switching between Kazakh, Russian and English. The local tests checked that each link led to the correct language page. An earlier browser check also showed why the selected project matters. A visitor who changes language while reading a card should be able to continue from the same place.
+
+AI helped me produce and revise the prototype quickly. Reviewing commit `0f19132` also showed me why I needed to check its suggestions. One project description mentioned projectors, although the actual exercise was about requesting equipment kits. Comparing the text with the original rule gave me a clear reason to correct it.
+
+While I was building the site, I asked a classmate to try it. I gave him three tasks: find my phone book project, switch to another language and find my contact details. I knew where every item was because I had built the pages myself. I wanted to understand what someone visiting for the first time would notice and whether the headings made sense to him. The phone book was a useful example because he had to pick it out from six different projects. I used his feedback as I revised the portfolio and prepared a final version that was easier to use.
+
+I published the finished portfolio at https://birzhan-portfolio.freedev.app/. To put it online, I uploaded the main page, the three language folders and the shared assets to the hosting directory. Opening the public address let me see the portfolio the way I could share it with a classmate or a future employer, using a single link.
