@@ -1,0 +1,7 @@
+@startuml
+[Localized text] --> [Page generator]
+[HTML template] --> [Page generator]
+[Page generator] --> [Static HTML pages]
+[Static HTML pages] --> [Shared stylesheet]
+[Static HTML pages] --> [Language navigation script]
+@enduml
