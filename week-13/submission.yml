@@ -35,7 +35,7 @@ workflow:
 
 counts:
   cases_pass: 7
-  findings: 3
+  findings: 0  # Three proposed findings await student classification.
   findings_confirmed: 0
 
 checker:
