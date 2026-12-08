@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment desk</title>
+<style>body{font:18px system-ui;color:#182d40;background:#f3f6f8;margin:8vh auto;padding:1rem;max-width:36rem}main{background:white;padding:2rem;border-top:5px solid #176659}label,button,output{display:block;margin:1rem 0}input,select,button{font:inherit;padding:.5rem}button{background:#176659;color:white;border:0}output{font-weight:bold}</style>
+<main><h1>Equipment desk</h1><p>Check a kit request. A club can request 1 to 4 kits.</p>
+<form id="request"><label>Number of kits <input id="quantity" value="2"></label>
+<label>Desk status <select id="status"><option>open</option><option>closed</option></select></label>
+<button>Check request</button><output id="result"></output></form></main>
+<script src="validation.js"></script><script src="decision.js"></script><script src="output.js"></script></html>
