@@ -12,17 +12,17 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 
 ## 1. Setup
 
-| | |
-| --- | --- |
-| Starting point (`week-12`, `week-11` or `new`) | week-12 |
-| Baseline commit — Part 1, step 5 | 11ad924 |
-| Stack (language, framework, test runner) | TypeScript, React, Vite, Vitest 3.2.7 |
-| Test command | npx vitest run |
-| My GitHub username | birjan777 |
-| My reviewer's GitHub username (reviews my PR) | |
-| The classmate whose PR I review (GitHub username) | |
-| AI chat for Parts 7–8 (tool) | Codex |
-| Its exact model (with its version, or `not displayed`) | not displayed |
+|                                                        |                                        |
+|--------------------------------------------------------|----------------------------------------|
+| Starting point (`week-12`, `week-11` or `new`)         | week-12                                |
+| Baseline commit — Part 1, step 5                       | 11ad924                                |
+| Stack (language, framework, test runner)               | TypeScript, React, Vite, Vitest 3.2.7  |
+| Test command                                           | npx vitest run                         |
+| My GitHub username                                     | birjan777                              |
+| My reviewer's GitHub username (reviews my PR)          | ainiddin                               |
+| The classmate whose PR I review (GitHub username)      | ainiddin                               |
+| AI chat for Parts 7–8 (tool)                           | Codex                                  |
+| Its exact model (with its version, or `not displayed`) | not displayed                          |
 
 ---
 
@@ -224,7 +224,7 @@ The assertion depends on English wording. The diff leaves the booking rules unto
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | |
+| Reviewer (GitHub username) | ainiddin (designated; review pending) |
 
 Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
 
@@ -367,7 +367,7 @@ Use a disposable worktree based on the message fix. Add one C3 assertion group i
 | Branch | fix/duration-feedback |
 | Commit IDs | f73adae, 0c22fd0 |
 | Pull request | |
-| Reviewer | |
+| Reviewer | ainiddin (designated; review pending) |
 | Test result | C1–C7 PASS. Feature suite 45/45. |
 | Final merge status | NO MERGE |
 
@@ -381,13 +381,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | The GitHub issue-list screenshot is pending. |
 | E2 | The browser could not capture the local UI. Capture both versions at 11:30 + 121 before submission. |
 | E3 | The review thread has not been created. |
-| L1 | Both peer usernames await confirmation. |
 | L3 | The issue drafts have no GitHub IDs or links. |
 | L6 | The feature PR has not been published. |
 | L7 | Incoming peer review is pending. |
 | L8 | Outgoing peer review is pending. |
 | L9 | The three findings await independent student classification. |
-| L12 | GitHub IDs and reviewer are pending. |
+| L12 | Issue and pull request links are pending. |
 | L13 | The student writes the reflection after review. |
 
 ---
