@@ -24,54 +24,54 @@
 
 ## 2. Baseline — before any new AI exchange
 
-<!-- Written by you, without AI, before the first exchange of this SIS. Commit and push it
-     first (README §2). Reusing Week 05/06 work does not exempt you: this section is new. -->
+*Instructor example prepared with Codex. The worked cases below show the expected results from the rules.*
 
 ### 2.1 Scope in my own words
 
-**Scope:** (write here)
+**Scope:** A student selects a room and enters a start and end time to see whether the room is free. The Python function and the page use the same rules. The page uses fictional bookings and only checks availability. Creating reservations, signing in, taking payments and connecting to a backend, database or external API are outside the scope.
 
 ### 2.2 The acceptance criteria in my own words
 
 | AC | In my own words |
 | --- | --- |
-| AC1 | (write here) |
-| AC2 | (write here) |
-| AC3 | (write here) |
-| AC4 | (write here) |
-| AC5 | (write here) |
-| AC6 | (write here) |
+| AC1 | Enter start and end as whole minutes after midnight. Start must be later than the current minute and earlier than end. Both times must fit within the day, with 1440 allowed as the end. |
+| AC2 | A request can last up to 120 minutes. Exactly two hours is allowed. |
+| AC3 | A blocked room is unavailable for every time slot. |
+| AC4 | Check every existing booking for the selected room. Two bookings can meet at the same minute because the first booking ends just as the next one starts. Any shared time makes the room unavailable. |
+| AC5 | Show a clear Available or Unavailable result. Running a check must leave the existing bookings unchanged. |
+| AC6 | Explain which input needs fixing and why. On a phone, the student should be able to enter both times, run the check and read the result. |
 
 ### 2.3 Likely failure points
 
-<!-- At least two. The brief's examples: endpoint overlap, starts-now. -->
-
 | # | Failure point | AC | How I will check it |
 | --- | --- | --- | --- |
-| 1 | (write here) | (write here) | (write here) |
-| 2 | (write here) | (write here) | (write here) |
+| 1 | The overlap check might reject a slot that starts exactly when another booking ends. | AC4 | With a booking from 600 to 660, compare requests 660–720 and 659–720. Only the second shares a minute. |
+| 2 | The duration check might reject exactly two hours. | AC2 | In a free room, compare 720–840 with 720–841. Expect Available for 120 minutes and Unavailable for 121. |
 
 ### 2.4 The contract
 
+`can_book(start, end, now, blocked, existing)`
+
 | Parameter | Meaning | Type and allowed values |
 | --- | --- | --- |
-| `start` | (write here) | (write here) |
-| `end` | (write here) | (write here) |
-| `now` | (write here) | (write here) |
-| `blocked` | (write here) | (write here) |
-| `existing` | (write here) | (write here) |
-| returns | (write here) | (write here) |
+| `start` | First minute of the requested slot | Integer from 0 to 1439. A valid request needs start > now. |
+| `end` | Minute when the requested slot ends | Integer from 1 to 1440. A valid request needs end > start and end − start ≤ 120. |
+| `now` | Current minute on the same day | Integer from 0 to 1439, assumed valid. |
+| `blocked` | Whether the selected room is closed to all requests | Boolean. True means the room is blocked. |
+| `existing` | Bookings already recorded for this room | List of (start, end) integer pairs. Each pair includes its start and excludes its end. An empty list means the room has no bookings. |
+| returns | Whether the requested slot is available | Boolean. True only if AC1–AC4 all pass, otherwise False. The call preserves the supplied bookings. |
 
 ### 2.5 Initial assumptions and manual checks
 
 **Assumptions:**
 
-1. (write here)
-2. (write here)
+1. All times refer to the same day. Minute 1440 marks the end of that day.
+2. The caller supplies a valid current minute and valid existing intervals for the selected room. The list may be empty.
 
 **Checked manually:**
 
-- (write here)
+- With now = 540, an open room and an existing booking of 600–660, a request for 660–720 starts at the first free minute and lasts 60 minutes. Its expected result is Available. Moving the start to 659 creates one minute of overlap, so the expected result becomes Unavailable.
+- With the same setup, 720–840 lasts exactly 120 minutes and starts after the booking ends. Its expected result is Available. Moving the end to 841 gives 121 minutes, so the expected result becomes Unavailable.
 
 ## 3. Python v1 review
 
