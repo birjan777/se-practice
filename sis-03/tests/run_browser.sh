@@ -31,3 +31,4 @@ for port in 5193 5194; do
 done
 if ! kill -0 "$first" "$second" 2>/dev/null; then cat "$work/first.log" "$work/second.log"; exit 1; fi
 NODE_PATH="$runtime" node "$root/tests/browser_cases.cjs" http://127.0.0.1:5193 http://127.0.0.1:5194
+PYTHONDONTWRITEBYTECODE=1 python3 "$root/tests/record_browser_results.py"
