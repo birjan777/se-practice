@@ -1,0 +1,39 @@
+schema: 1
+assignment: sis-03
+student:
+  name: Khalenov Birzhan
+  student_id: 25B030042
+  group: Monday 16:00-19:00
+  github: birjan777
+assistant:
+  tool: Codex
+  model: not displayed
+bolt:
+  model: not displayed
+  project_url: https://smart-campus-room-av-yexv.bolt.host
+language:
+  name: python
+  path: A
+reuse:
+  python_v1: week-05
+  web_v1: week-06
+checker:
+  pass: 50
+  fail: 3
+  error: 2
+  commit: a712704
+counts:
+  tests: 25
+  exchanges: 4
+  issues: 2
+  critique_decisions: 3
+  reflection_words: 158
+cases:
+  python_final_matches: 11
+  page_final_matches: 0
+known_fails: [E2, E3, C4, X2, X5]
+honesty:
+  v1_unedited: yes
+  screenshots_unedited: yes
+  results_observed: no
+  ai_usage_disclosed: yes
