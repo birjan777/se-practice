@@ -1,0 +1,62 @@
+[
+  {
+    "case": "T1",
+    "original": "Available",
+    "final": "Available"
+  },
+  {
+    "case": "T2",
+    "original": "Unavailable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T3",
+    "original": "Unavailable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T4",
+    "original": "Available",
+    "final": "Available"
+  },
+  {
+    "case": "T5",
+    "original": "Unavailable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T6",
+    "original": "Unavailable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T7",
+    "original": "Unavailable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T8",
+    "original": "Not testable",
+    "final": "Available"
+  },
+  {
+    "case": "T9",
+    "original": "Not testable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T10",
+    "original": "Not testable",
+    "final": "Unavailable"
+  },
+  {
+    "case": "T11",
+    "original": "Available",
+    "final": "Available"
+  },
+  {
+    "case": "T12",
+    "original": "Available",
+    "final": "Available"
+  }
+]

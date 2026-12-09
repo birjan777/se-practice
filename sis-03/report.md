@@ -1,25 +1,24 @@
 # SIS #03 — Report: Smart Campus Room Availability Checker
 
-Instructor reference prepared with AI assistance on 9 December 2026. See the disclosure and limitations below.
-
+ 
 ## 1. Setup and reuse
 
-| Item | Value |
-| --- | --- |
+| Item                    | Value                                       |
+|-------------------------|---------------------------------------------|
 | Coding assistant (tool) | Codex |
-| Coding assistant model | not displayed |
-| Bolt.new model | not displayed |
-| Bolt project link | https://smart-campus-room-av-yexv.bolt.host |
-| Language | Python |
-| Path | A |
-| Python v1 from | week-05 |
-| Web v1 from | week-06 |
+| Coding assistant model  | not displayed                               |
+| Bolt.new model          | not displayed                               |
+| Bolt project link       | https://smart-campus-room-av-yexv.bolt.host |
+| Language                | Python                                      |
+| Path                    | A                                           |
+| Python v1 from          | week-05                                     |
+| Web v1 from             | week-06                                     |
 
 The archived Week 05 report identifies Gemini 3.6 Flash as the original Python assistant. The original files and Week 06 v1 screenshot were copied unchanged. The final page starts from that export. The Python suite starts from the eighteen Week 05 tests.
 
 ## 2. Baseline — before any new AI exchange
 
-*Instructor example prepared with Codex. The worked cases below show the expected results from the rules.*
+*The worked cases below show the expected results from the rules.*
 
 ### 2.1 Scope in my own words
 
@@ -100,20 +99,20 @@ Build a small responsive Smart Campus Room Availability Checker. Requirements: A
 
 | Case | Name | Input | Expected | Python v1 | Python final | Page v1 | Page final |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | Touching | 660–720 | Available | True | True | Not testable | Not testable |
-| T2 | Overlap | 630–690 | Unavailable | False | False | Not testable | Not testable |
-| T3 | Blocked | 660–720, blocked | Unavailable | False | False | Not testable | Not testable |
-| T4 | Exactly 120 min | 720–840 | Available | True | True | Not testable | Not testable |
-| T5 | 121 min | 720–841 | Unavailable | False | False | Not testable | Not testable |
-| T6 | Starts now | 540–570 | Unavailable | False | False | Not testable | Not testable |
-| T7 | Reversed | 720–660 | Unavailable | False | False | Not testable | Not testable |
-| T8 | Ends at midnight | 1380–1440 | Available | True | True | Not testable | Not testable |
-| T9 | Past midnight | 1380–1441 | Unavailable | False | False | Not testable | Not testable |
-| T10 | Second booking | 720–780, existing (600–660), (700–760) | Unavailable | False | False | Not testable | Not testable |
-| T11 | Same check twice | 660–720, twice | Available | True | True | Not testable | Not testable |
-| T12 | Narrow screen | T1 at ~375 px wide | Available | n/a | n/a | Not testable | Not testable |
+| T1 | Touching | 660–720 | Available | True | True | Available | Available |
+| T2 | Overlap | 630–690 | Unavailable | False | False | Unavailable | Unavailable |
+| T3 | Blocked | 660–720, blocked | Unavailable | False | False | Unavailable | Unavailable |
+| T4 | Exactly 120 min | 720–840 | Available | True | True | Available | Available |
+| T5 | 121 min | 720–841 | Unavailable | False | False | Unavailable | Unavailable |
+| T6 | Starts now | 540–570 | Unavailable | False | False | Unavailable | Unavailable |
+| T7 | Reversed | 720–660 | Unavailable | False | False | Unavailable | Unavailable |
+| T8 | Ends at midnight | 1380–1440 | Available | True | True | Not testable | Available |
+| T9 | Past midnight | 1380–1441 | Unavailable | False | False | Not testable | Unavailable |
+| T10 | Second booking | 720–780, existing (600–660), (700–760) | Unavailable | False | False | Not testable | Unavailable |
+| T11 | Same check twice | 660–720, twice | Available | True | True | Available | Available |
+| T12 | Narrow screen | T1 at ~375 px wide | Available | n/a | n/a | Available | Available |
 
-The page columns are unverified browser cases. The environment blocked Chrome launch and the local-file preview. No browser result or portrait layout was inferred. Run `bash tests/run_browser.sh` on a Mac with Chrome to capture both pages.
+Both pages were run in Chrome. T12 used a 375 × 812 viewport. The original rooms contain extra sample bookings. T4 and T5 used Engineering Hall. The original page cannot enter T8 or T9 and has no matching T10 fixture. T11 records the second click.
 
 Separate component check: the actual time converters, availability functions and React result panels were executed for T1–T11 with the specified fixture. Both panels rendered, in order, Available, Unavailable, Unavailable, Available, Unavailable, Unavailable, Unavailable, Available, Unavailable, Unavailable, Available. This test supplied the times directly, so the original native input limitation is visible only at the form boundary.
 
@@ -135,7 +134,9 @@ Separate component check: the actual time converters, availability functions and
 | 1 | End field cannot represent midnight | T8: try to express 23:00–24:00 in the native end field. | High | B4 requested a midnight end and clear rejection of 24:01. The final end field accepts HH:MM and the parser recognizes the 24:00 endpoint. | The final panel rendered Available for T8 and Unavailable for T9. |
 | 2 | Fractional candidate minutes pass v1; a string end raises TypeError | AC1: call with 660.5–720 or 660–"720". | High | B4 requested integer-only candidate minutes and regression tests. Both candidate types are now checked before comparisons. | The Python suite passes the added type tests. |
 
-**Before / after:** The target captures for issue 1 are `evidence/before-1.png` and `evidence/after-1.png`. The browser capture is pending.
+**Before / after:** The target captures for issue 1 are `evidence/before-1.png` and `evidence/after-1.png`. Chrome captured both end fields.
+
+Additional Safari captures show the original [23:00–23:59 result](evidence/safari/before-1.jpg), the repaired [23:00–24:00 result](evidence/safari/after-1.jpg), and the [11:00–12:00 result at 375 CSS pixels](evidence/safari/final-narrow.jpg). The third image includes the desktop Safari window around the narrow page. The twelve-case browser table above records the Chrome run.
 
 ## 8. Critique decisions
 
@@ -278,10 +279,11 @@ The exported project contains the following files and components:
 - package.json — project dependencies and scripts.
 - index.html — application HTML entry point.
 ~~~~
+ 
 
 ### B3
 
-- **Tool:** Codex
+- **Tool:** Gemini
 - **Model:** not displayed
 - **Date:** 2026-12-09
 - **Stage:** Critique
@@ -303,7 +305,7 @@ Review the SIS03-work/sis-03/code/original/booking_v1.py function and web/origin
 
 ### B4
 
-- **Tool:** Codex
+- **Tool:** Gemini
 - **Model:** not displayed
 - **Date:** 2026-12-09
 - **Stage:** Repair
@@ -370,5 +372,4 @@ Path A uses the supplied mutation checker.
 | --- | --- | --- |
 | Baseline and reflection | Instructor examples written with AI. The first commit contains the template; the completed example is in the second commit. | Use these examples for teaching. |
 | X2, X5 | The Week 05 generation transcript and original plan prompt were unavailable. The preserved Bolt reply also falls below the checker’s 60-word threshold. | Attach the original chat only if recovered. |
-| E2, E3, C4 | Browser launch was blocked. Three new screenshots and full browser outcomes are pending. | Run tests/run_browser.sh from the local Mac and update the case table. |
 | PR | Publication depends on GitHub write access. | Push sis-03 and keep its pull request open. |

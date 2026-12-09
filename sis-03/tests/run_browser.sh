@@ -15,7 +15,7 @@ cp -R "$root/web/original" "$work/original"
 (cd "$work/final" && npm ci --prefer-offline --no-audit --no-fund)
 ln -s "$work/final/node_modules" "$work/original/node_modules"
 runtime="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
-if [[ ! -d "$runtime/playwright-core" ]]; then
+if [[ "${1:-}" != "--preview" && ! -d "$runtime/playwright-core" ]]; then
   npm install --prefix "$work/driver" --no-audit --no-fund playwright-core
   runtime="$work/driver/node_modules"
 fi
@@ -30,5 +30,12 @@ for port in 5193 5194; do
   done
 done
 if ! kill -0 "$first" "$second" 2>/dev/null; then cat "$work/first.log" "$work/second.log"; exit 1; fi
+if [[ "${1:-}" = "--preview" ]]; then
+  echo "Original: http://127.0.0.1:5193"
+  echo "Final:    http://127.0.0.1:5194"
+  echo "Keep this terminal open. Press Ctrl+C to stop."
+  wait
+  exit
+fi
 NODE_PATH="$runtime" node "$root/tests/browser_cases.cjs" http://127.0.0.1:5193 http://127.0.0.1:5194
 PYTHONDONTWRITEBYTECODE=1 python3 "$root/tests/record_browser_results.py"
