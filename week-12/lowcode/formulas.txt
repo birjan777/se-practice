@@ -1,0 +1,7 @@
+B10 =IF(B12="available","Available",IF(OR(B12="overlap",B12="room_blocked"),"Unavailable","Check your input"))
+B11 =B12="available"
+B12 =IFERROR(IF(OR(COUNT(B5,B6,B8)<>3,MIN(B5,B8)<0,MAX(B5,B8)>=1,ABS(B5*1440-B20)>0.000001,ABS(B8*1440-B21)>0.000001,B6<>INT(B6),B6<=0,B22>1440,AND(B7<>"yes",B7<>"no")),"invalid_time",IF(B20<=B21,"past_time",IF(B6>120,"too_long",IF(B7="yes","room_blocked",IF(OR(AND(B20<ROUND(C16*1440,0),B22>ROUND(B16*1440,0)),AND(B20<ROUND(C17*1440,0),B22>ROUND(B17*1440,0))),"overlap","available"))))),"invalid_time")
+B13 =IF(B12="invalid_time","Use HH:MM, yes/no and positive whole minutes. Finish by midnight.",IF(B12="past_time","Start later than now.",IF(B12="too_long","Use at most 120 minutes.",IF(B12="room_blocked","The room is blocked.",IF(B12="overlap","Choose an interval outside the bookings below.","Room A-101 is free for this interval.")))))
+B20 =ROUND(B5*1440,0)
+B21 =ROUND(B8*1440,0)
+B22 =B20+B6
